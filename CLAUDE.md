@@ -25,3 +25,6 @@ Default: three concurrent agents, two repair rounds. These are instruction limit
 
 ## Effort follows uncertainty
 Before delegating, identify the concrete unknown or risk the agent will resolve. If no material benefit is expected, execute directly. Reassess after new evidence rather than mechanically completing a pipeline. Ask only blocking questions or required approvals; do not optimize away human control. Record avoidable interventions, agent calls and verified acceptance when evaluating KISS. Do not add new skills or agents without a demonstrated gap.
+
+## Code that reads like English
+Write code a human can independently understand and verify. Use descriptive domain names, small cohesive functions, explicit inputs and outputs, and meaningful types. Prefer TypeScript strict typing or equivalent native language contracts; avoid unjustified any, casts and suppressed diagnostics. Use OOP, encapsulation and composition when they clarify responsibilities; do not force classes, inheritance or abstractions. Model success, failure and pending states explicitly where relevant. Name tests in plain English after observable requirements. Run available type checks, lint and behavior tests; report exact results and gaps. Follow existing project conventions and do not introduce a language, framework or dependency solely for style.

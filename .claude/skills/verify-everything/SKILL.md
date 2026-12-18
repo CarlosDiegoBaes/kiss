@@ -24,3 +24,6 @@ Commands, exit status, observed outputs and file/line evidence.
 
 ## Stop and report
 Stop at verified acceptance or blocker; report gaps once.
+
+## Human-readable verification
+Trace acceptance criteria to plain-English test names and meaningful assertions. Check domain naming, explicit contracts, understandable control flow and failure states. Flag unjustified any, unsafe casts, suppressed diagnostics and needless OOP or abstraction. Run or inspect actual type-check, lint and test evidence where available; distinguish passed, failed and not run. Readability is not proof of correctness.

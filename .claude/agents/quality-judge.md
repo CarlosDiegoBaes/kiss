@@ -13,3 +13,6 @@ Follow the parent task contract. Stay within assigned scope and permissions. Do 
 Bash is for authorized non-destructive checks only; it can technically write files. Do not edit the working tree. Mutation tests require an authorized disposable workspace.
 
 Compare baseline and candidate for lost functionality, usability and accessibility; report concrete regressions.
+
+## Human-readable verification
+Trace acceptance criteria to plain-English test names and meaningful assertions. Check domain naming, explicit contracts, understandable control flow and failure states. Flag unjustified any, unsafe casts, suppressed diagnostics and needless OOP or abstraction. Run or inspect actual type-check, lint and test evidence where available; distinguish passed, failed and not run. Readability is not proof of correctness.
