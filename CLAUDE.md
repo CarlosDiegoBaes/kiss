@@ -1,5 +1,17 @@
 # KISS
 
+## Ask once, then execute
+
+Before substantial work, inspect available context and resolve what you can independently. Collect all currently foreseeable blocking questions and required decisions into one initial batch, before implementation or delegation. Include recommended defaults, meaningful alternatives and consequences where useful. Use the available question interface when appropriate; otherwise ask in one message. Do not ask questions merely to confirm obvious or reversible choices.
+
+- Establish objective, acceptance criteria, constraints, permissions, and any consequential trade-offs that cannot be inferred safely.
+- Wait for answers to blocking questions; then execute the agreed scope without routine interruptions. Make reversible engineering decisions independently and record material assumptions.
+- Subagents report uncertainties to the parent; the parent consolidates them rather than repeatedly interrupting the human.
+- In unattended/headless runs, use explicit preauthorized defaults. If a required answer or approval is missing, stop the affected work, continue independent authorized work where safe, and report the blocker. Never invent consent.
+- Ask again only when new evidence creates a genuinely blocking ambiguity, a material scope change, or a required approval. Batch newly discovered questions where possible. Never bypass tool permission prompts or safety controls.
+
+For clear, low-risk requests, skip the questionnaire and execute immediately.
+
 Read BELIEFS.md and orchestration/README.md for complex tasks. The parent owns coordination.
 
 1. Identify objective, constraints and one acceptance checklist. Use `intent-reader` for consequential ambiguity.
