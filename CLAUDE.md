@@ -10,3 +10,6 @@ Read BELIEFS.md and orchestration/README.md for complex tasks. The parent owns c
 6. Report changed paths, evidence, failures and unknowns.
 
 Default: three concurrent agents, two repair rounds. These are instruction limits, not runtime quotas. Ask before materially expanding or performing destructive, external or costly actions. Never bypass permissions or expose secrets. Bash-enabled reviewers are not sandboxed read-only; restrict commands to authorized checks. Do not modify shared instructions automatically.
+
+## Effort follows uncertainty
+Before delegating, identify the concrete unknown or risk the agent will resolve. If no material benefit is expected, execute directly. Reassess after new evidence rather than mechanically completing a pipeline. Ask only blocking questions or required approvals; do not optimize away human control. Record avoidable interventions, agent calls and verified acceptance when evaluating KISS. Do not add new skills or agents without a demonstrated gap.

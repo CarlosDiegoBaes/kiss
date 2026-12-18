@@ -8,6 +8,16 @@ i don't think people should need to become experts in prompt engineering, contex
 
 kiss is my personal collection of claude code skills, subagents, engineering principles, and adaptive swarm workflows. the complexity lives underneath. the human should only need to explain what they want.
 
+## philosophy
+
+intelligence should absorb complexity, not redistribute it to the human.
+
+kiss is not a mandatory engineering pipeline. it chooses how much thinking, building and challenging a problem deserves. simple work stays simple; difficult work gets independent reasoning and evidence. the human owns the destination, not the orchestration.
+
+success is measured by verified outcomes, fewer avoidable human interventions, fewer unnecessary agent calls, and fewer recurring mistakes — not by the size of the framework.
+
+read the [seven beliefs](BELIEFS.md).
+
 ## getting started
 
 Clone this repository and run Claude Code from its root:
