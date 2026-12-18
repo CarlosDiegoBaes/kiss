@@ -8,6 +8,9 @@ description: "Use for a concrete capability gap; skip when an existing agent can
 ## Prerequisites
 Gap, task contract and available agent inventory.
 
+## Agent selection
+For delegated work, start `team-builder` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. Define a narrow specialist deliverable.
 2. Check available agents and permissions.

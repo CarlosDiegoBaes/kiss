@@ -8,6 +8,9 @@ description: "Recurring evidenced mistakes suitable for automated detection; ski
 ## Prerequisites
 Failure examples, existing checks and permissions.
 
+## Agent selection
+For delegated work, start `test-challenger` and `implementation-agent` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. Define the prohibited behavior precisely.
 2. Choose the narrowest reliable enforcement layer: test, lint, hook or CI.

@@ -1,6 +1,7 @@
 ---
 name: complexity-reducer
 description: Find unnecessary abstractions, dependencies and steps; preserve required behavior.
+tools: Read, Grep, Glob
 ---
 
 # complexity-reducer

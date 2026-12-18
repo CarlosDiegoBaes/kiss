@@ -1,26 +1,26 @@
 ---
 name: parallel-think
-description: "Use when multiple plausible approaches exist and the decision matters; skip when a proven solution is obvious."
+description: "Use for consequential uncertain decisions; skip obvious proven low-risk choices."
 ---
 
 # parallel-think
 
 ## Prerequisites
-Problem statement, constraints, evaluation criteria and available agent budget.
+Problem, constraints, criteria and agent budget.
 
 ## Procedure
-1. Define criteria before requesting proposals.
-2. Send identical problem packets to two or three independent agents.
-3. Withhold other proposals and preferred answers until all responses arrive.
-4. Require each proposal to state assumptions, tradeoffs, evidence and risks.
-5. Compare against the same criteria; test decisive uncertain claims where feasible.
-6. Select a winner or explicitly synthesize compatible elements.
+1. Define comparison criteria before proposals.
+2. Start `alternative-thinker` and `assumption-breaker` independently with identical packets.
+3. Withhold preferred answers and other proposals; require assumptions, alternatives and counterexamples.
+4. Compare cost, fit, security and maintenance; test decisive claims.
+5. Select winner or merge compatible components after interface checks.
+6. Record rejected alternatives and unresolved disagreement.
 
 ## Prevent the default mistake
-Do not let agents see each other's answers early; majority agreement is not proof.
+Consensus, popularity and novelty are not proof; do not merge incompatible ideas.
 
 ## Proof
-Independent proposals, comparison matrix and supporting tests or sources.
+Independent proposals, comparison and tests or sources.
 
 ## Stop and report
-Stop when evidence supports a decision or uncertainty requires user input; report winner and rejected alternatives.
+Stop at supported decision or explicit uncertainty.

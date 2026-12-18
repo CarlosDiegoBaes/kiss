@@ -8,6 +8,9 @@ description: "Use for risky architecture or user flows; skip for localized predi
 ## Prerequisites
 Proposed design, constraints and representative scenarios.
 
+## Agent selection
+For delegated work, start `assumption-breaker` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. Map components and state transitions.
 2. Walk through normal and adverse scenarios.

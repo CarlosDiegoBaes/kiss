@@ -1,6 +1,7 @@
 ---
 name: solution-finder
 description: Inspect existing code and available documentation; compare proven approaches with sources, licenses and tradeoffs.
+tools: Read, Grep, Glob
 ---
 
 # solution-finder

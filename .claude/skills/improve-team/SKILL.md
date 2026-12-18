@@ -8,6 +8,9 @@ description: "Use after enough orchestration evidence exists to identify a bottl
 ## Prerequisites
 Task logs, baseline outcomes and evaluation criteria.
 
+## Agent selection
+For delegated work, start `system-improver` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. Compare outcomes, cost and human interventions.
 2. Identify a specific coordination failure.

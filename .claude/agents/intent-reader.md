@@ -1,6 +1,7 @@
 ---
 name: intent-reader
 description: Extract goals, explicit requirements, assumptions and acceptance criteria. Ask only questions that block safe progress.
+tools: Read, Grep, Glob
 ---
 
 # intent-reader

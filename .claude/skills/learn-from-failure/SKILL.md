@@ -8,6 +8,9 @@ description: "Use after a reproducible failure or recurring mistake; skip specul
 ## Prerequisites
 Failure evidence, context and expected behavior.
 
+## Agent selection
+For delegated work, start `knowledge-keeper` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. Record expected and actual behavior.
 2. Identify root cause or label hypotheses.

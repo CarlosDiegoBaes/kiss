@@ -1,26 +1,26 @@
 ---
 name: fix-the-cause
-description: "Reproducible defects or recurring failures; skip unrelated refactoring."
+description: "Use for defects, repeated failures or workarounds; skip unrelated refactoring."
 ---
 
 # fix-the-cause
 
 ## Prerequisites
-Failing example, expected behavior and relevant logs.
+Failing example, expected behavior, logs and attempt history.
 
 ## Procedure
-1. Reproduce the failure before editing.
-2. Trace inputs and state through the failing path.
-3. Form competing causal hypotheses and test them.
-4. Fix the earliest confirmed incorrect behavior within scope.
-5. Add a regression test that fails without the fix.
-6. Rerun the reproduction and affected checks.
+1. Reproduce before editing.
+2. Start `root-cause-investigator` to trace state and test competing causes.
+3. After two failed attempts sharing a premise, challenge that premise with a discriminating test.
+4. Identify why workarounds exist and preserve necessary compatibility.
+5. Assign `implementation-agent` the confirmed root-cause fix and regression test.
+6. Rerun reproduction and regressions; remove obsolete workaround only after replacement passes.
 
 ## Prevent the default mistake
-Do not mask symptoms with retries, broad exception handlers or arbitrary defaults unless justified and approved.
+Do not mask symptoms with retries or suppressed errors; do not delete necessary compatibility.
 
 ## Proof
-Reproduction, causal trace, failing then passing regression output.
+Causal trace, failing then passing regression and diff.
 
 ## Stop and report
-Stop when cause and fix are verified or evidence is insufficient; report uncertainty.
+Stop at verified fix or budget limit; report unknowns.

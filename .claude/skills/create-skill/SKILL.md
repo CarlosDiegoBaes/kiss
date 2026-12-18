@@ -8,6 +8,9 @@ description: "Use when a repeatable workflow merits a skill; skip one-off tasks 
 ## Prerequisites
 Workflow examples, existing skill inventory and expected outputs.
 
+## Agent selection
+For delegated work, start `skill-builder` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. Check for overlap with existing skills.
 2. Write description with use and skip conditions.

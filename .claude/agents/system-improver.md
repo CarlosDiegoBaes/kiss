@@ -1,6 +1,7 @@
 ---
 name: system-improver
 description: Review orchestration outcomes, identify bottlenecks and propose measurable improvements without changing policy automatically.
+tools: Read, Grep, Glob
 ---
 
 # system-improver

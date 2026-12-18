@@ -8,6 +8,9 @@ description: "Complex work with consequential tradeoffs or failed attempts; skip
 ## Prerequisites
 Decision history, alternatives and evidence.
 
+## Agent selection
+For delegated work, start `evidence-checker` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. List material decisions and their constraints.
 2. Record alternatives considered and rejected.

@@ -1,39 +1,32 @@
 ---
 name: kiss
-description: "Route a natural-language engineering task; skip orchestration for trivial questions or edits."
+description: "Route engineering tasks; skip orchestration for trivial questions or localized low-risk edits."
 ---
-
 # kiss
 
 ## Prerequisites
-User objective, repository context if applicable, and permission boundaries.
+User objective, repository context and permissions.
 
 ## Procedure
-1. Inspect relevant files and identify acceptance criteria; ask only blocking questions.
-2. Classify as small only if scope is clear, changes are localized, dependencies are understood and risk is low.
-3. For small tasks, execute directly and run a targeted check.
-4. For uncertainty use parallel-think; for independent work use divide-and-solve; for missing capability use find-missing-expertise.
-5. For implementation with meaningful failure risk use build-break-fix; for consequential changes add blind-review.
-6. Delegate through the parent with explicit contracts; default to three concurrent agents and two repair rounds.
-7. Integrate results and run verify-everything against acceptance criteria.
-
-## Prevent the default mistake
-Never launch a swarm merely because the request sounds ambitious; never classify a security-sensitive change as small solely by line count.
-
-## Proof
-Routing rationale, changed paths, actual test output or file references.
-
-## Stop and report
-Stop on verified acceptance or a blocker/budget limit; report outcome, evidence, assumptions and remaining risks.
+1. Identify acceptance criteria; start `intent-reader` only for consequential ambiguity.
+2. Execute directly when scope is localized, risk low, dependencies understood and verification known.
+3. Start `team-builder` only if complex routing is unclear. Choose one primary workflow: fix-the-cause for defects, parallel-think for uncertain decisions, divide-and-solve for independent work, build-break-fix for risky implementation.
+4. Create one acceptance checklist and reuse it across tasks.
+5. Add at most one targeted supplementary skill for uncovered risk.
+6. Run verify-everything once for substantial work; reuse prior evidence. If build-break-fix already completed it, do not repeat.
+7. Report outcome, evidence and blockers.
 
 ## Routing boundaries
-- A small change must have a known verification method; uncertainty about behavior moves it out of the direct route.
-- For conflicting proposals use compete-and-merge; for uncertain consensus use challenge-consensus.
-- For risky design before edits use simulate-before-build; for a failed delegation use recover-failed-agent.
-- If the requested action exceeds permissions, stop and ask rather than recruiting around the restriction.
+- Use blind-review only if independent review is needed and not already performed.
+- Use test-the-test only for critical tests with uncertain adequacy.
+- Use trace-the-impact for shared contracts; inspect-the-product for user-facing changes.
+- Default to three concurrent agents and two repair rounds; ask before expanding.
 
-## Anti-shortcut routing
-- For substantial implementation apply no-shortcuts and finish-the-job.
-- For defects use fix-the-cause; after repeated failures use rethink-the-problem.
-- For runnable features use prove-it-runs; for critical tests use test-the-test.
-- For shared changes use trace-the-impact; for repeated mistakes use enforce-the-lesson.
+## Prevent the default mistake
+Never swarm for its own sake or repeat a checklist under another skill name. Never bypass permissions.
+
+## Proof
+Routing rationale, changed paths and actual verification evidence.
+
+## Stop and report
+Stop at verified acceptance or a real blocker/budget limit; report unknowns.

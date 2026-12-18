@@ -8,6 +8,9 @@ description: "Use when task requirements exceed known capabilities; skip when av
 ## Prerequisites
 Task requirements and actual available tools/agents.
 
+## Agent selection
+For delegated work, start `team-builder` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. List required capabilities.
 2. Inventory available agents and tools.

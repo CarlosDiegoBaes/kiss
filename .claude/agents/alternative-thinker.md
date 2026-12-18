@@ -1,6 +1,7 @@
 ---
 name: alternative-thinker
 description: Develop genuinely distinct approaches independently; compare feasibility and cost.
+tools: Read, Grep, Glob
 ---
 
 # alternative-thinker

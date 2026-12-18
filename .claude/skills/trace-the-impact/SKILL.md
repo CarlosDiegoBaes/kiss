@@ -8,6 +8,9 @@ description: "Changes to shared interfaces, dependencies or state; skip isolated
 ## Prerequisites
 Proposed diff, dependency map and baseline tests.
 
+## Agent selection
+For delegated work, start `solution-finder` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. Identify changed public contracts and shared resources.
 2. Search for callers, consumers and configuration references.

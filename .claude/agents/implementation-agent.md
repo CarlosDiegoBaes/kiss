@@ -1,6 +1,7 @@
 ---
 name: implementation-agent
 description: Implement only assigned scope, respect file ownership, run relevant tests and report changed files.
+tools: Read, Grep, Glob, Bash, Edit, Write
 ---
 
 # implementation-agent

@@ -8,6 +8,9 @@ description: "New or modified tests for important behavior; skip unrelated docum
 ## Prerequisites
 Test suite, behavior specification and safe disposable workspace.
 
+## Agent selection
+For delegated work, start `test-challenger` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. Identify the behavior each test claims to protect.
 2. Check assertions observe public behavior rather than incidental internals.

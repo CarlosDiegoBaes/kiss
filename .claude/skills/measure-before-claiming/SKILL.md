@@ -8,6 +8,9 @@ description: "Performance, cost or quality improvement claims; skip changes with
 ## Prerequisites
 Metric definition, baseline and reproducible workload.
 
+## Agent selection
+For delegated work, start `evidence-checker` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. Define metric and success threshold before measurement.
 2. Record environment, versions and workload.

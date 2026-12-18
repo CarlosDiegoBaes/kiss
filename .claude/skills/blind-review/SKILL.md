@@ -8,10 +8,13 @@ description: "Use for independent review of consequential changes; skip for triv
 ## Prerequisites
 Artifact or diff, acceptance criteria and relevant test commands.
 
+## Agent selection
+For delegated work, start `quality-judge` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. Prepare a review packet with the artifact, requirements and necessary interfaces.
 2. Withhold author rationale, prior verdicts and proposed fixes.
-3. Ask a fresh reviewer to inspect and test independently.
+3. Start the `quality-judge` agent with only the review packet.
 4. Require findings with severity, reproduction or file/line evidence.
 5. Collect the verdict before revealing author context; reconcile disputes using evidence.
 

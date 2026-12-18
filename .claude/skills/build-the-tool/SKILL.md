@@ -8,6 +8,9 @@ description: "Repeated manual checks or transformations with stable inputs; skip
 ## Prerequisites
 Repeated examples, expected outputs and constraints.
 
+## Agent selection
+For delegated work, start `implementation-agent` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. Identify the repeated operation and failure cost.
 2. Check for existing tooling before creating new code.

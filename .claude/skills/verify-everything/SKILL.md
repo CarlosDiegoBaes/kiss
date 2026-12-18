@@ -1,26 +1,26 @@
 ---
 name: verify-everything
-description: "Use before declaring consequential work complete; skip exhaustive checks for simple informational answers."
+description: "Use once for substantial completion claims; skip exhaustive checks for trivial work."
 ---
 
 # verify-everything
 
 ## Prerequisites
-Acceptance criteria, changed artifacts and available checks.
+Original requirements, diff, baseline and authorized runtime.
 
 ## Procedure
-1. Map each critical claim to a verification method.
-2. Run relevant tests and inspect actual output.
-3. Check integration and security boundaries where relevant.
-4. Mark each criterion pass, fail or unknown.
-5. Separate pre-existing failures from introduced failures.
-6. Report evidence and untested surfaces.
+1. Reuse one acceptance checklist mapping each requested capability to observable behavior.
+2. Start `evidence-checker` to inspect missing scope, stubs, hardcoded success, disabled validation and swallowed errors.
+3. Exercise actual entry points, normal and failure paths and persisted state; distinguish mocks from live dependencies.
+4. Check critical assertions; use test-the-test only if adequacy is uncertain.
+5. Start `quality-judge` only if consequential work lacks an independent verdict.
+6. Mark each criterion pass, fail or unknown; return failures within existing repair budget.
 
 ## Prevent the default mistake
-Never infer passing tests from code inspection or silently omit failed checks.
+Never silently reduce scope, substitute mocks for integration, weaken tests or equate compilation with behavior.
 
 ## Proof
-Commands, exit status, file/line references and reproducible results.
+Commands, exit status, observed outputs and file/line evidence.
 
 ## Stop and report
-Stop after checks or blockers; report status per criterion.
+Stop at verified acceptance or blocker; report gaps once.

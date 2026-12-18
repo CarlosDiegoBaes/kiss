@@ -1,6 +1,7 @@
 ---
 name: problem-splitter
 description: Map dependencies and split work into independent tasks with file ownership and integration checkpoints.
+tools: Read, Grep, Glob
 ---
 
 # problem-splitter

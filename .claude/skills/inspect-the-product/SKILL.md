@@ -8,6 +8,9 @@ description: "User-facing changes where visual or interaction quality matters; s
 ## Prerequisites
 Runnable product, target journeys and available browser/device tools.
 
+## Agent selection
+For delegated work, start `user-simulator` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. Open the actual interface at representative viewport sizes.
 2. Exercise the main user journey and relevant error states.

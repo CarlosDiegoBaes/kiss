@@ -8,6 +8,9 @@ description: "Use when architecture or workflow has unnecessary overhead; skip w
 ## Prerequisites
 Current design, behavior constraints and baseline checks.
 
+## Agent selection
+For delegated work, start `complexity-reducer` as applicable; skip delegation when direct execution suffices.
+
 ## Procedure
 1. Inventory dependencies, abstractions and steps.
 2. Identify the cost and purpose of each candidate.
