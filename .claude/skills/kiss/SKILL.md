@@ -31,3 +31,9 @@ Stop on verified acceptance or a blocker/budget limit; report outcome, evidence,
 - For conflicting proposals use compete-and-merge; for uncertain consensus use challenge-consensus.
 - For risky design before edits use simulate-before-build; for a failed delegation use recover-failed-agent.
 - If the requested action exceeds permissions, stop and ask rather than recruiting around the restriction.
+
+## Anti-shortcut routing
+- For substantial implementation apply no-shortcuts and finish-the-job.
+- For defects use fix-the-cause; after repeated failures use rethink-the-problem.
+- For runnable features use prove-it-runs; for critical tests use test-the-test.
+- For shared changes use trace-the-impact; for repeated mistakes use enforce-the-lesson.

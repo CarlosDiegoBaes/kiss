@@ -22,12 +22,16 @@ Try `/kiss` followed by your task. For an existing project, review and copy the 
 
 ## what's inside
 
-- 18 subagents organized around ways of thinking, not departments.
-- 18 skills for adaptive collaboration, verification and learning.
+- 25 subagents organized around ways of thinking, not departments.
+- 33 skills for adaptive collaboration, verification and learning.
 - [beliefs](BELIEFS.md) and [orchestration](orchestration/README.md).
 - [evaluation plan](evaluations/README.md).
 
 This is an experimental, instruction-driven configuration, not a standalone runtime. Actual concurrency, isolation and tool access depend on your Claude Code environment. No performance improvements are claimed yet.
+
+## anti-shortcut engineering
+
+KISS includes targeted workflows for root-cause fixes, runtime verification, test challenges, impact tracing and enforceable lessons. Inspired by the engineering-discipline ideas in [pstack](https://github.com/cursor/plugins/tree/main/pstack); these are independently written KISS instructions, not a bundled copy. Automated enforcement is a future direction, not an existing guarantee.
 
 ## contributing
 
