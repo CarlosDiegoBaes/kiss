@@ -1,2 +1,36 @@
 # kiss
-engineering should be hard for the agent, not the human. kiss is my personal collection of claude code skills, subagents, engineering principles, and adaptive swarm workflows. an ongoing experiment in making sophisticated engineering accessible without sacrificing quality. keep it simple stupid
+
+*keep it stupid simple.*
+
+engineering should be hard for the agent, not the human.
+
+i don't think people should need to become experts in prompt engineering, context management, or agent orchestration just to build something good. that's work the agent should be doing.
+
+kiss is my personal collection of claude code skills, subagents, engineering principles, and adaptive swarm workflows. the complexity lives underneath. the human should only need to explain what they want.
+
+## getting started
+
+Clone this repository and run Claude Code from its root:
+
+```sh
+git clone https://github.com/CarlosDiegoBaes/kiss.git
+cd kiss
+claude
+```
+
+Try `/kiss` followed by your task. For an existing project, review and copy the desired .claude/ files and merge CLAUDE.md rather than overwriting your configuration. Restart Claude Code if needed to discover new agents.
+
+## what's inside
+
+- 18 subagents organized around ways of thinking, not departments.
+- 18 skills for adaptive collaboration, verification and learning.
+- [beliefs](BELIEFS.md) and [orchestration](orchestration/README.md).
+- [evaluation plan](evaluations/README.md).
+
+This is an experimental, instruction-driven configuration, not a standalone runtime. Actual concurrency, isolation and tool access depend on your Claude Code environment. No performance improvements are claimed yet.
+
+## contributing
+
+Question the assumptions. Include reproducible examples and evidence with changes. Never commit credentials or private project context.
+
+MIT licensed.
