@@ -25,3 +25,9 @@ Routing rationale, changed paths, actual test output or file references.
 
 ## Stop and report
 Stop on verified acceptance or a blocker/budget limit; report outcome, evidence, assumptions and remaining risks.
+
+## Routing boundaries
+- A small change must have a known verification method; uncertainty about behavior moves it out of the direct route.
+- For conflicting proposals use compete-and-merge; for uncertain consensus use challenge-consensus.
+- For risky design before edits use simulate-before-build; for a failed delegation use recover-failed-agent.
+- If the requested action exceeds permissions, stop and ask rather than recruiting around the restriction.

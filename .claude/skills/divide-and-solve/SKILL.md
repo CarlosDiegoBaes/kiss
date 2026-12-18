@@ -25,3 +25,9 @@ Ownership map, dependency order, diffs, merge results and integration test outpu
 
 ## Stop and report
 Stop when all deliverables integrate or a dependency/conflict blocks progress; report incomplete tasks and conflicts.
+
+## Ownership and integration
+- Record each task as owner, allowed paths, forbidden shared paths, prerequisites and output contract.
+- Assign schema, public interfaces and lockfiles to a single integration owner.
+- If a worker needs a file outside its scope, pause that change and ask the parent to reassign ownership.
+- On merge conflict, inspect both changes and rerun affected tests; never discard another worker's work blindly.

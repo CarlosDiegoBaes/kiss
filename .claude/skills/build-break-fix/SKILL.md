@@ -25,3 +25,9 @@ Commands, exit status, reproducible cases, file/line references and before/after
 
 ## Stop and report
 Stop when critical criteria pass or budget is exhausted; report unresolved defects and untested surfaces.
+
+## Failure priorities
+- Prioritize data loss, authorization bypass, crashes and broken core flows over cosmetic issues.
+- For changed APIs, check malformed requests, missing fields and unauthorized callers.
+- For stateful changes, check duplicate operations, interrupted execution and recovery where applicable.
+- If baseline checks fail, isolate the pre-existing issue rather than attributing it to the new change.
