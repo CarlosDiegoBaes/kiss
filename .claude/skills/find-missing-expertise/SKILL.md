@@ -1,15 +1,25 @@
 ---
 name: find-missing-expertise
-description: Compare task needs with available capabilities and identify missing expertise or tools.
+description: "Use when task requirements exceed known capabilities; skip when available expertise is sufficient."
 ---
 
 # find-missing-expertise
 
-Compare task needs with available capabilities and identify missing expertise or tools.
+## Prerequisites
+Task requirements and actual available tools/agents.
 
 ## Procedure
+1. List required capabilities.
+2. Inventory available agents and tools.
+3. Map requirements to capabilities.
+4. Identify gaps and possible substitutes.
+5. Prioritize gaps that block acceptance.
 
-- Identify the task objective, constraints and acceptance criteria.
-- Apply the capability above using available tools and agents; follow the task contract in orchestration/README.md.
-- Keep scope bounded, avoid duplicate work and respect permissions. If delegation is unavailable, execute sequentially and disclose the limitation.
-- Return findings, evidence, decisions and remaining blockers. Stop when criteria are met or the budget is exhausted.
+## Prevent the default mistake
+Do not invent installed tools or assume a role name proves expertise.
+
+## Proof
+Capability map and verified availability.
+
+## Stop and report
+Stop when gaps are resolved or explicit; report blockers and alternatives.

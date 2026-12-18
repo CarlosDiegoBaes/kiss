@@ -1,15 +1,26 @@
 ---
 name: parallel-think
-description: Give two or three agents the same problem independently; compare evidence and tradeoffs before selecting.
+description: "Use when multiple plausible approaches exist and the decision matters; skip when a proven solution is obvious."
 ---
 
 # parallel-think
 
-Give two or three agents the same problem independently; compare evidence and tradeoffs before selecting.
+## Prerequisites
+Problem statement, constraints, evaluation criteria and available agent budget.
 
 ## Procedure
+1. Define criteria before requesting proposals.
+2. Send identical problem packets to two or three independent agents.
+3. Withhold other proposals and preferred answers until all responses arrive.
+4. Require each proposal to state assumptions, tradeoffs, evidence and risks.
+5. Compare against the same criteria; test decisive uncertain claims where feasible.
+6. Select a winner or explicitly synthesize compatible elements.
 
-- Identify the task objective, constraints and acceptance criteria.
-- Apply the capability above using available tools and agents; follow the task contract in orchestration/README.md.
-- Keep scope bounded, avoid duplicate work and respect permissions. If delegation is unavailable, execute sequentially and disclose the limitation.
-- Return findings, evidence, decisions and remaining blockers. Stop when criteria are met or the budget is exhausted.
+## Prevent the default mistake
+Do not let agents see each other's answers early; majority agreement is not proof.
+
+## Proof
+Independent proposals, comparison matrix and supporting tests or sources.
+
+## Stop and report
+Stop when evidence supports a decision or uncertainty requires user input; report winner and rejected alternatives.

@@ -1,15 +1,25 @@
 ---
 name: simulate-before-build
-description: Walk through architecture and user journeys, identify failure modes and define tests before editing.
+description: "Use for risky architecture or user flows; skip for localized predictable edits."
 ---
 
 # simulate-before-build
 
-Walk through architecture and user journeys, identify failure modes and define tests before editing.
+## Prerequisites
+Proposed design, constraints and representative scenarios.
 
 ## Procedure
+1. Map components and state transitions.
+2. Walk through normal and adverse scenarios.
+3. Identify failure points and recovery paths.
+4. Translate risks into acceptance tests.
+5. Revise design before implementation.
 
-- Identify the task objective, constraints and acceptance criteria.
-- Apply the capability above using available tools and agents; follow the task contract in orchestration/README.md.
-- Keep scope bounded, avoid duplicate work and respect permissions. If delegation is unavailable, execute sequentially and disclose the limitation.
-- Return findings, evidence, decisions and remaining blockers. Stop when criteria are met or the budget is exhausted.
+## Prevent the default mistake
+Do not present a thought experiment as an executed test.
+
+## Proof
+Scenario traces, assumptions and proposed tests.
+
+## Stop and report
+Stop when major risks have mitigations or blockers; report simulated versus verified behavior.

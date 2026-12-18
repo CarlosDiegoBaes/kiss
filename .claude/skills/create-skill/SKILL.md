@@ -1,15 +1,26 @@
 ---
 name: create-skill
-description: Draft a skill with clear trigger, steps, outputs and stop conditions; validate frontmatter and request review.
+description: "Use when a repeatable workflow merits a skill; skip one-off tasks or duplicates."
 ---
 
 # create-skill
 
-Draft a skill with clear trigger, steps, outputs and stop conditions; validate frontmatter and request review.
+## Prerequisites
+Workflow examples, existing skill inventory and expected outputs.
 
 ## Procedure
+1. Check for overlap with existing skills.
+2. Write description with use and skip conditions.
+3. Specify prerequisites and four to eight checkable actions.
+4. Add a rule preventing the likely default mistake.
+5. Define proof, stop conditions and report format.
+6. Check frontmatter and review against a representative task.
 
-- Identify the task objective, constraints and acceptance criteria.
-- Apply the capability above using available tools and agents; follow the task contract in orchestration/README.md.
-- Keep scope bounded, avoid duplicate work and respect permissions. If delegation is unavailable, execute sequentially and disclose the limitation.
-- Return findings, evidence, decisions and remaining blockers. Stop when criteria are met or the budget is exhausted.
+## Prevent the default mistake
+Do not pad to a line count or write generic advice that cannot be checked.
+
+## Proof
+Skill file, example task and validation findings.
+
+## Stop and report
+Stop at a reviewable skill; report overlap and runtime-test status.

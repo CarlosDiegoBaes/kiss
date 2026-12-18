@@ -1,15 +1,27 @@
 ---
 name: kiss
-description: Classify task complexity; execute directly if simple, otherwise select swarm pattern and coordinate through the parent. Verify results and summarize.
+description: "Route a natural-language engineering task; skip orchestration for trivial questions or edits."
 ---
 
 # kiss
 
-Classify task complexity; execute directly if simple, otherwise select swarm pattern and coordinate through the parent. Verify results and summarize.
+## Prerequisites
+User objective, repository context if applicable, and permission boundaries.
 
 ## Procedure
+1. Inspect relevant files and identify acceptance criteria; ask only blocking questions.
+2. Classify as small only if scope is clear, changes are localized, dependencies are understood and risk is low.
+3. For small tasks, execute directly and run a targeted check.
+4. For uncertainty use parallel-think; for independent work use divide-and-solve; for missing capability use find-missing-expertise.
+5. For implementation with meaningful failure risk use build-break-fix; for consequential changes add blind-review.
+6. Delegate through the parent with explicit contracts; default to three concurrent agents and two repair rounds.
+7. Integrate results and run verify-everything against acceptance criteria.
 
-- Identify the task objective, constraints and acceptance criteria.
-- Apply the capability above using available tools and agents; follow the task contract in orchestration/README.md.
-- Keep scope bounded, avoid duplicate work and respect permissions. If delegation is unavailable, execute sequentially and disclose the limitation.
-- Return findings, evidence, decisions and remaining blockers. Stop when criteria are met or the budget is exhausted.
+## Prevent the default mistake
+Never launch a swarm merely because the request sounds ambitious; never classify a security-sensitive change as small solely by line count.
+
+## Proof
+Routing rationale, changed paths, actual test output or file references.
+
+## Stop and report
+Stop on verified acceptance or a blocker/budget limit; report outcome, evidence, assumptions and remaining risks.

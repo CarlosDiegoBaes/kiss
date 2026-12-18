@@ -1,15 +1,25 @@
 ---
 name: recruit-specialist
-description: Have the parent select an available specialist or assign a scoped role; disclose unavailable capabilities.
+description: "Use for a concrete capability gap; skip when an existing agent can do the work."
 ---
 
 # recruit-specialist
 
-Have the parent select an available specialist or assign a scoped role; disclose unavailable capabilities.
+## Prerequisites
+Gap, task contract and available agent inventory.
 
 ## Procedure
+1. Define a narrow specialist deliverable.
+2. Check available agents and permissions.
+3. Select a specialist or scoped general agent.
+4. Provide relevant context and acceptance criteria.
+5. Review the returned evidence before integration.
 
-- Identify the task objective, constraints and acceptance criteria.
-- Apply the capability above using available tools and agents; follow the task contract in orchestration/README.md.
-- Keep scope bounded, avoid duplicate work and respect permissions. If delegation is unavailable, execute sequentially and disclose the limitation.
-- Return findings, evidence, decisions and remaining blockers. Stop when criteria are met or the budget is exhausted.
+## Prevent the default mistake
+Do not spawn recursively or grant broader access than needed.
+
+## Proof
+Agent selection rationale and returned evidence.
+
+## Stop and report
+Stop after deliverable or unavailable capability; report fallback.

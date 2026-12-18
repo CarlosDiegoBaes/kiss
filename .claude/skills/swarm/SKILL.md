@@ -1,15 +1,25 @@
 ---
 name: swarm
-description: Create task contracts, assign independent work to available agents, synchronize dependencies and integrate results.
+description: "Use for multi-step tasks requiring distinct capabilities; skip for simple direct execution."
 ---
 
 # swarm
 
-Create task contracts, assign independent work to available agents, synchronize dependencies and integrate results.
+## Prerequisites
+Objective, constraints, available agents and acceptance criteria.
 
 ## Procedure
+1. Choose a collaboration pattern and budget.
+2. Create task contracts with scope, ownership and expected outputs.
+3. Dispatch independent tasks through the parent.
+4. Collect structured handoffs and resolve dependencies.
+5. Integrate outputs and independently verify critical claims.
 
-- Identify the task objective, constraints and acceptance criteria.
-- Apply the capability above using available tools and agents; follow the task contract in orchestration/README.md.
-- Keep scope bounded, avoid duplicate work and respect permissions. If delegation is unavailable, execute sequentially and disclose the limitation.
-- Return findings, evidence, decisions and remaining blockers. Stop when criteria are met or the budget is exhausted.
+## Prevent the default mistake
+Never recruit agents without a distinct deliverable or assume nested delegation is supported.
+
+## Proof
+Task contracts, handoffs, diffs and verification output.
+
+## Stop and report
+Stop when criteria pass or budget is exhausted; report team contributions and blockers.

@@ -1,15 +1,25 @@
 ---
 name: blind-review
-description: Give a reviewer the artifact and criteria without the author's rationale; collect findings before revealing context.
+description: "Use for independent review of consequential changes; skip for trivial edits or when required context cannot be separated."
 ---
 
 # blind-review
 
-Give a reviewer the artifact and criteria without the author's rationale; collect findings before revealing context.
+## Prerequisites
+Artifact or diff, acceptance criteria and relevant test commands.
 
 ## Procedure
+1. Prepare a review packet with the artifact, requirements and necessary interfaces.
+2. Withhold author rationale, prior verdicts and proposed fixes.
+3. Ask a fresh reviewer to inspect and test independently.
+4. Require findings with severity, reproduction or file/line evidence.
+5. Collect the verdict before revealing author context; reconcile disputes using evidence.
 
-- Identify the task objective, constraints and acceptance criteria.
-- Apply the capability above using available tools and agents; follow the task contract in orchestration/README.md.
-- Keep scope bounded, avoid duplicate work and respect permissions. If delegation is unavailable, execute sequentially and disclose the limitation.
-- Return findings, evidence, decisions and remaining blockers. Stop when criteria are met or the budget is exhausted.
+## Prevent the default mistake
+Do not tell the reviewer why the change was made beyond the requirements; do not claim blindness if rationale was already visible.
+
+## Proof
+Reproducible command output or specific file and line; unsupported concerns are hypotheses.
+
+## Stop and report
+Stop after verdict and evidence reconciliation; report findings, coverage and any loss of independence.

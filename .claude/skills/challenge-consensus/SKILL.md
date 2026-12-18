@@ -1,15 +1,25 @@
 ---
 name: challenge-consensus
-description: Ask an independent agent to find counterexamples; resolve disagreements with tests or evidence.
+description: "Use when agreement is consequential or suspiciously easy; skip for low-risk established facts."
 ---
 
 # challenge-consensus
 
-Ask an independent agent to find counterexamples; resolve disagreements with tests or evidence.
+## Prerequisites
+Consensus claim, supporting evidence and decision criteria.
 
 ## Procedure
+1. State the claim without endorsing it.
+2. Assign an independent critic to seek counterexamples.
+3. Separate factual disputes from preference differences.
+4. Test the highest-impact counterexample.
+5. Revise or retain the decision based on evidence.
 
-- Identify the task objective, constraints and acceptance criteria.
-- Apply the capability above using available tools and agents; follow the task contract in orchestration/README.md.
-- Keep scope bounded, avoid duplicate work and respect permissions. If delegation is unavailable, execute sequentially and disclose the limitation.
-- Return findings, evidence, decisions and remaining blockers. Stop when criteria are met or the budget is exhausted.
+## Prevent the default mistake
+Do not reward disagreement for its own sake or count votes as evidence.
+
+## Proof
+Counterexamples, tests and documented decision rationale.
+
+## Stop and report
+Stop after material disputes resolve or uncertainty is explicit; report confidence limits.

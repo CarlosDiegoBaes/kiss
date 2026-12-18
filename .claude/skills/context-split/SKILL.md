@@ -1,15 +1,25 @@
 ---
 name: context-split
-description: Send only relevant paths, requirements, interfaces and constraints; avoid secrets and unnecessary conversation history.
+description: "Use when delegating tasks with large or sensitive context; skip when no delegation is needed."
 ---
 
 # context-split
 
-Send only relevant paths, requirements, interfaces and constraints; avoid secrets and unnecessary conversation history.
+## Prerequisites
+Task contract, relevant source paths and data boundaries.
 
 ## Procedure
+1. Identify information needed for the deliverable.
+2. Extract relevant interfaces and constraints.
+3. Remove secrets and unrelated history.
+4. Provide source pointers and known unknowns.
+5. Check the packet supports independent execution.
 
-- Identify the task objective, constraints and acceptance criteria.
-- Apply the capability above using available tools and agents; follow the task contract in orchestration/README.md.
-- Keep scope bounded, avoid duplicate work and respect permissions. If delegation is unavailable, execute sequentially and disclose the limitation.
-- Return findings, evidence, decisions and remaining blockers. Stop when criteria are met or the budget is exhausted.
+## Prevent the default mistake
+Do not dump the entire conversation or omit a critical interface to save tokens.
+
+## Proof
+Context packet and source references.
+
+## Stop and report
+Stop when packet is sufficient; report missing inputs.

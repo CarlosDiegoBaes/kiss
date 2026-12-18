@@ -1,15 +1,25 @@
 ---
 name: improve-team
-description: Compare outcomes, agent overhead and failures; propose one measurable orchestration change at a time.
+description: "Use after enough orchestration evidence exists to identify a bottleneck; skip changes based on intuition alone."
 ---
 
 # improve-team
 
-Compare outcomes, agent overhead and failures; propose one measurable orchestration change at a time.
+## Prerequisites
+Task logs, baseline outcomes and evaluation criteria.
 
 ## Procedure
+1. Compare outcomes, cost and human interventions.
+2. Identify a specific coordination failure.
+3. Propose one bounded change and hypothesis.
+4. Define a controlled comparison.
+5. Request approval before modifying shared instructions.
 
-- Identify the task objective, constraints and acceptance criteria.
-- Apply the capability above using available tools and agents; follow the task contract in orchestration/README.md.
-- Keep scope bounded, avoid duplicate work and respect permissions. If delegation is unavailable, execute sequentially and disclose the limitation.
-- Return findings, evidence, decisions and remaining blockers. Stop when criteria are met or the budget is exhausted.
+## Prevent the default mistake
+Do not equate more agents or longer reasoning with better performance.
+
+## Proof
+Baseline metrics, proposed experiment and measured results if available.
+
+## Stop and report
+Stop at a testable proposal or evaluated change; report limitations.

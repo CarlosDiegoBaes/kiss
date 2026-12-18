@@ -1,15 +1,25 @@
 ---
 name: learn-from-failure
-description: Record cause, evidence, prevention and a proposed reusable improvement; seek approval before changing shared rules.
+description: "Use after a reproducible failure or recurring mistake; skip speculative lessons without evidence."
 ---
 
 # learn-from-failure
 
-Record cause, evidence, prevention and a proposed reusable improvement; seek approval before changing shared rules.
+## Prerequisites
+Failure evidence, context and expected behavior.
 
 ## Procedure
+1. Record expected and actual behavior.
+2. Identify root cause or label hypotheses.
+3. Propose a prevention rule or test.
+4. Check whether an existing rule already covers it.
+5. Draft a scoped improvement for review.
 
-- Identify the task objective, constraints and acceptance criteria.
-- Apply the capability above using available tools and agents; follow the task contract in orchestration/README.md.
-- Keep scope bounded, avoid duplicate work and respect permissions. If delegation is unavailable, execute sequentially and disclose the limitation.
-- Return findings, evidence, decisions and remaining blockers. Stop when criteria are met or the budget is exhausted.
+## Prevent the default mistake
+Do not silently rewrite shared policy or generalize one failure into a universal rule.
+
+## Proof
+Reproduction, causal evidence and proposed change.
+
+## Stop and report
+Stop at a reviewable lesson; report uncertainty and approval needs.
