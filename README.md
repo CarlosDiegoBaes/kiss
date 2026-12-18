@@ -1,6 +1,6 @@
 # kiss
 
-*keep it stupid simple.*
+*keep it simple stupid.*
 
 engineering should be hard for the agent, not the human.
 
@@ -38,3 +38,7 @@ KISS includes targeted workflows for root-cause fixes, runtime verification, tes
 Question the assumptions. Include reproducible examples and evidence with changes. Never commit credentials or private project context.
 
 MIT licensed.
+
+## check it
+
+Run `python3 scripts/check.py` and `python3 -m unittest discover -s tests` from the repository root. CI runs both on pushes and pull requests. These checks validate configuration, not model behavior. See [evaluations](evaluations/README.md) for the runtime comparison protocol.
