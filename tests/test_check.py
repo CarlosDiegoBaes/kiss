@@ -2,7 +2,7 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.check import source_violations, validate, validate_source
+from scripts.check import REVIEWER_SAFETY, source_violations, validate, validate_source
 
 class ValidationTests(unittest.TestCase):
     def test_repository(self):
@@ -52,6 +52,13 @@ class ValidationTests(unittest.TestCase):
         path.write_text(path.read_text().replace("name: quality-judge", "name: fake\nname: quality-judge", 1))
         errors, _, _ = validate(root)
         self.assertTrue(any("duplicate frontmatter field name" in error for error in errors))
+
+    def test_bash_reviewer_must_have_inline_safety_rule(self):
+        root = self.fixture()
+        path = root / ".claude/agents/quality-judge.md"
+        path.write_text(path.read_text().replace(REVIEWER_SAFETY, ""))
+        errors, _, _ = validate(root)
+        self.assertTrue(any("missing inline read-only safety rule" in error for error in errors))
 
     def test_settings_must_be_an_object(self):
         root = self.fixture()

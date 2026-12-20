@@ -17,14 +17,14 @@ Create a reviewed plan with relative input files, requirements and linked checks
       "requirements": ["R1"],
       "argv": ["python", "-m", "unittest", "discover", "-s", "tests", "-v"],
       "must_match": "Ran [1-9][0-9]* tests?",
-      "must_not_match": "skipped",
+      "must_not_match": "skipped=[1-9]",
       "timeout_seconds": 60
     }
   ]
 }
 ```
 
-Adapt commands and patterns to the actual framework. Optional `must_match` and `must_not_match` are Python regexes, validated before any check runs and searched against combined UTF-8 stdout/stderr (not just the receipt tail). A missing required pattern or matching forbidden pattern fails even when the command exits zero. If combined output exceeds 8 MiB, pattern evidence is unknown. Without patterns, exit zero is only command evidence, not proof tests executed.
+Adapt commands and patterns to the actual framework. Optional `must_match` and `must_not_match` are Python regexes, validated before any check runs and searched against combined UTF-8 stdout/stderr (not just the receipt tail). A missing required pattern or matching forbidden pattern fails even when the command exits zero. If combined output exceeds 8 MiB, pattern evidence is unknown. For unittest, match the nonzero skip count, not the word `skipped` in test names. Without patterns, exit zero is only command evidence, not proof tests executed.
 
 ## Baseline and repair
 
@@ -39,7 +39,7 @@ Keep the original receipt outside the editable project tree, even if its checks 
 
 - Exit 0: all linked checks and configured output patterns pass; declared inputs are stable.
 - Exit 1: at least one command returned nonzero or an output pattern failed.
-- Exit 2: invalid plan/baseline, changed locked inputs, timeout, missing command or inconclusive evidence.
+- Exit 2: invalid plan/baseline, changed locked inputs, timeout, missing command or inconclusive evidence. Handled interruptions return 128 plus the signal number and an unknown receipt.
 - The receipt includes plan/input digests, check exit codes/status, pattern results, timing and output hashes. `--include-output` adds local tails (up to 4,000 bytes per stream). Check for sensitive material before sharing; don't commit private plans or receipts.
-- Checks use argument arrays without an implicit shell, no stdin and a default 120-second timeout. On timeout, POSIX kills the isolated process group; Windows starts a new process group and uses `taskkill /T /F` to terminate the process tree. Cleanup failure stops later checks. Deliberately detached or independently launched processes are not covered.
+- Checks use argument arrays without an implicit shell, no stdin and a default 120-second timeout. On every check exit (success, failure, timeout or handled interruption), POSIX terminates its isolated process group; Windows uses a kill-on-close Job Object, with a gated launcher that starts the command only after assignment. Cleanup failure stops later checks. On POSIX, uncatchable SIGKILL and descendants deliberately leaving the group are not covered; independently launched processes are outside either mechanism.
 - Only declared files and configured patterns are checked. Inspect whether the tests actually exercise the acceptance criteria; a forged output or tautological assertion can still pass. Do not run untrusted plans or treat them as authorization for external or destructive actions.

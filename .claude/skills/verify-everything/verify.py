@@ -12,6 +12,7 @@ import sys
 import tempfile
 import time
 from typing import Any
+from windows_job import WindowsJob
 
 DEFAULT_TIMEOUT = 120
 OUTPUT_LIMIT = 4000
@@ -123,28 +124,42 @@ def inspect_output(stream: Any, include_output: bool) -> dict[str, Any]:
     return summary
 
 
-def terminate_timed_out_check(process: subprocess.Popen) -> str:
-    if os.name == "nt":
-        system_root = os.environ.get("SystemRoot")
-        if not system_root:
-            raise OSError("Windows SystemRoot is unavailable")
-        taskkill = Path(system_root) / "System32" / "taskkill.exe"
-        result = subprocess.run(
-            [str(taskkill), "/PID", str(process.pid), "/T", "/F"],
-            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            timeout=10, check=False,
-        )
-        if result.returncode != 0:
-            raise OSError(f"taskkill exited {result.returncode}")
-        method = "windows_process_tree"
-    else:
+class Cancellation:
+    def __init__(self):
+        self.signum: int | None = None
+
+    def request(self, signum: int, _frame: Any) -> None:
+        self.signum = signum
+
+
+def wait_for_check(process: subprocess.Popen, timeout: int, cancellation: Cancellation) -> int | None:
+    deadline = time.monotonic() + timeout
+    while cancellation.signum is None:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise subprocess.TimeoutExpired(process.args, timeout)
+        try:
+            return process.wait(timeout=min(remaining, 0.1))
+        except subprocess.TimeoutExpired:
+            continue
+    return None
+
+
+def cleanup_check(process: subprocess.Popen | None, job: WindowsJob | None) -> str:
+    if job is not None:
+        job.close()
+        if process is not None:
+            if process.stdin is not None and not process.stdin.closed:
+                process.stdin.close()
+            process.wait(timeout=5)
+        return "windows_job"
+    if process is not None:
         try:
             os.killpg(process.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
-        method = "posix_process_group"
-    process.wait(timeout=5)
-    return method
+        process.wait(timeout=5)
+    return "posix_process_group"
 
 
 def output_pattern_results(check: dict[str, Any], stdout: Any, stderr: Any) -> list[dict[str, Any]]:
@@ -166,37 +181,63 @@ def output_pattern_results(check: dict[str, Any], stdout: Any, stderr: Any) -> l
     ]
 
 
-def run_check(root: Path, check: dict[str, Any], include_output: bool) -> dict[str, Any]:
+def run_check(root: Path, check: dict[str, Any], include_output: bool,
+              cancellation: Cancellation) -> dict[str, Any]:
     result = {
         "id": check["id"], "requirements": check["requirements"], "argv": check["argv"],
         "status": "unknown", "exit_code": None,
     }
     started = time.monotonic()
-    with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+    process = None
+    job = None
+    with tempfile.TemporaryDirectory() as control, tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+        error_file = Path(control) / "launch-error.txt"
         try:
-            isolation = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
-            process = subprocess.Popen(
-                check["argv"], cwd=root, stdin=subprocess.DEVNULL,
-                stdout=stdout, stderr=stderr, shell=False, **isolation,
-            )
-            try:
-                result["exit_code"] = process.wait(timeout=check.get("timeout_seconds", DEFAULT_TIMEOUT))
+            if os.name == "nt":
+                job = WindowsJob()
+                worker = Path(__file__).with_name("windows_job.py").resolve()
+                process = subprocess.Popen(
+                    [sys.executable, str(worker), str(error_file), *check["argv"]],
+                    cwd=root, stdin=subprocess.PIPE, stdout=stdout, stderr=stderr,
+                    shell=False, creationflags=subprocess.CREATE_NEW_PROCESS_GROUP,
+                )
+                job.attach(process.pid)
+                if cancellation.signum is None:
+                    process.stdin.write(b"1")
+                process.stdin.close()
+            else:
+                process = subprocess.Popen(
+                    check["argv"], cwd=root, stdin=subprocess.DEVNULL,
+                    stdout=stdout, stderr=stderr, shell=False, start_new_session=True,
+                )
+            result["exit_code"] = wait_for_check(process, check.get("timeout_seconds", DEFAULT_TIMEOUT), cancellation)
+            if cancellation.signum is not None:
+                result["status"] = "unknown"
+                result["reason"] = "interrupted"
+            elif error_file.exists():
+                result["exit_code"] = None
+                result["reason"] = f"could not execute: {error_file.read_text(encoding='utf-8')}"
+            else:
                 result["status"] = "pass" if result["exit_code"] == 0 else "fail"
-            except subprocess.TimeoutExpired:
-                result["reason"] = "timeout"
+        except subprocess.TimeoutExpired:
+            result["reason"] = "timeout"
+        except (OSError, subprocess.SubprocessError) as exc:
+            result["reason"] = f"could not execute: {exc}"
+        finally:
+            if process is not None or job is not None:
                 try:
-                    result["cleanup"] = terminate_timed_out_check(process)
+                    result["cleanup"] = cleanup_check(process, job)
                 except (OSError, subprocess.SubprocessError) as exc:
                     result["cleanup"] = "failed"
-                    result["reason"] = f"timeout; process-tree cleanup failed: {exc}"
-                    try:
-                        process.kill()
-                        process.wait(timeout=5)
-                    except (OSError, subprocess.SubprocessError):
-                        pass
-        except OSError as exc:
-            result["reason"] = f"could not execute: {exc}"
-        patterns = output_pattern_results(check, stdout, stderr) if result["exit_code"] is not None else []
+                    result["status"] = "unknown"
+                    result["reason"] = f"{result.get('reason', 'check finished')}; process cleanup failed: {exc}"
+                    if process is not None:
+                        try:
+                            process.kill()
+                            process.wait(timeout=5)
+                        except (OSError, subprocess.SubprocessError):
+                            pass
+        patterns = output_pattern_results(check, stdout, stderr) if result["exit_code"] is not None and result.get("cleanup") != "failed" else []
         if patterns:
             result["output_patterns"] = patterns
             if result["status"] == "pass":
@@ -256,8 +297,9 @@ def rejected_locked_inputs(plan: dict[str, Any], changes: list[dict[str, Any]]) 
 
 
 def verify(root: Path, plan: dict[str, Any], include_output: bool = False,
-           baseline: dict[str, str] | None = None) -> dict[str, Any]:
+           baseline: dict[str, str] | None = None, cancellation: Cancellation | None = None) -> dict[str, Any]:
     baseline = baseline or {}
+    cancellation = cancellation or Cancellation()
     try:
         before = fingerprint(root, plan["inputs"])
     except (OSError, ValueError, RuntimeError):
@@ -273,12 +315,12 @@ def verify(root: Path, plan: dict[str, Any], include_output: bool = False,
     integrity = "unchanged"
     cleanup_failed = False
     for check in plan["checks"]:
-        if integrity != "unchanged" or cleanup_failed:
+        if cancellation.signum is not None or integrity != "unchanged" or cleanup_failed:
             results.append({"id": check["id"], "requirements": check["requirements"],
                             "argv": check["argv"], "status": "unknown", "exit_code": None,
-                            "reason": "prior process cleanup failed" if cleanup_failed else "declared inputs changed during verification"})
+                            "reason": "interrupted" if cancellation.signum is not None else "prior process cleanup failed" if cleanup_failed else "declared inputs changed during verification"})
             continue
-        result = run_check(root, check, include_output)
+        result = run_check(root, check, include_output, cancellation)
         results.append(result)
         cleanup_failed = result.get("cleanup") == "failed"
         try:
@@ -327,6 +369,11 @@ def main() -> int:
     parser.add_argument("--expect-plan-sha256", help="reject a modified acceptance plan before executing any commands")
     parser.add_argument("--include-output", action="store_true", help="include local output tails (may contain sensitive data)")
     args = parser.parse_args()
+    cancellation = Cancellation()
+    for signum in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(signum, cancellation.request)
+    if hasattr(signal, "SIGBREAK"):
+        signal.signal(signal.SIGBREAK, cancellation.request)
     try:
         root = args.root.resolve(strict=True)
         if not root.is_dir():
@@ -337,11 +384,17 @@ def main() -> int:
         if args.expect_plan_sha256 and plan.get("locked_inputs") and args.baseline_receipt is None:
             raise ValueError("repair verification of locked inputs requires --baseline-receipt")
         baseline = read_baseline(args.baseline_receipt, plan) if args.baseline_receipt else None
-        receipt = verify(root, plan, args.include_output, baseline)
+        receipt = verify(root, plan, args.include_output, baseline, cancellation)
     except (OSError, ValueError, RuntimeError) as exc:
         print(json.dumps({"schema_version": 1, "status": "unknown", "reason": str(exc)}, indent=2))
         return 2
+    if cancellation.signum is not None:
+        receipt["status"] = "unknown"
+        receipt["reason"] = "interrupted"
+        receipt["signal"] = cancellation.signum
     print(json.dumps(receipt, indent=2))
+    if cancellation.signum is not None:
+        return 128 + cancellation.signum
     return {"pass": 0, "fail": 1, "unknown": 2}[receipt["status"]]
 
 

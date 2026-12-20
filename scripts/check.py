@@ -8,6 +8,7 @@ import tokenize
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"Read", "Grep", "Glob", "Bash", "Edit", "Write"}
+REVIEWER_SAFETY = "Read-only: don't edit the working tree or spawn agents."
 
 def fields(path):
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -39,6 +40,10 @@ def validate(root):
                 errors.append(f"{path}: invalid tool allowlist")
             if name != "implementation-agent" and tools & {"Edit", "Write"}:
                 errors.append(f"{path}: unexpected write tools")
+            if name != "implementation-agent" and "Bash" in tools:
+                lines = path.read_text(encoding="utf-8").splitlines()
+                if REVIEWER_SAFETY not in lines[lines.index("---", 1) + 1:]:
+                    errors.append(f"{path}: missing inline read-only safety rule")
             agents[name] = tools
         except ValueError as exc:
             errors.append(str(exc))

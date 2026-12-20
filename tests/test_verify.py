@@ -1,6 +1,8 @@
 import hashlib
 import json
+import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import tempfile
@@ -299,13 +301,89 @@ class VerificationTests(unittest.TestCase):
         code, receipt = self.run_plan()
         self.assertEqual(code, 2)
         self.assertEqual(receipt["checks"][0]["reason"], "timeout")
-        self.assertIn(receipt["checks"][0]["cleanup"], ("posix_process_group", "windows_process_tree"))
+        self.assertIn(receipt["checks"][0]["cleanup"], ("posix_process_group", "windows_job"))
         self.assertTrue((self.root / "child.ready").exists())
         self.assertTrue((self.root / "grandchild.ready").exists())
         self.assertTrue((self.root / "next-ran").exists())
         time.sleep(4)
         self.assertFalse((self.root / "survived").exists())
         self.assertFalse((self.root / "child-survived").exists())
+
+    def test_documented_unittest_patterns_ignore_test_names_but_reject_skips(self):
+        example = json.loads((RUNNER.parent / "RUNNER.md").read_text(encoding="utf-8").split("```json", 1)[1].split("```", 1)[0])
+        test = self.configure_unittest("import unittest\nclass Example(unittest.TestCase):\n def test_skipped_only_suite(self): self.assertTrue(True)\n")
+        for field in ("must_match", "must_not_match"):
+            self.plan["checks"][0][field] = example["checks"][0][field]
+        code, receipt = self.run_plan()
+        self.assertEqual(code, 0)
+        self.assertEqual([pattern["status"] for pattern in receipt["checks"][0]["output_patterns"]], ["pass", "pass"])
+        test.write_text("import unittest\nclass Example(unittest.TestCase):\n @unittest.skip('broken')\n def test_skipped_only_suite(self): self.assertTrue(True)\n")
+        self.assertEqual(self.run_plan()[0], 1)
+
+    def wait_for_file(self, path, timeout=5):
+        deadline = time.monotonic() + timeout
+        while not path.exists() and time.monotonic() < deadline:
+            time.sleep(0.05)
+        self.assertTrue(path.exists(), f"child did not reach readiness: {path}")
+
+    def background_command(self, exit_code=None):
+        child = "import pathlib,time; pathlib.Path('child.ready').touch(); time.sleep(3); pathlib.Path('child-survived').touch()"
+        parent = f"import subprocess,sys,time,pathlib; subprocess.Popen([sys.executable,'-c',{child!r}]); deadline=time.monotonic()+5"
+        parent += "\nwhile not pathlib.Path('child.ready').exists() and time.monotonic()<deadline: time.sleep(.02)\n"
+        parent += "assert pathlib.Path('child.ready').exists()\n"
+        parent += "time.sleep(10)" if exit_code is None else f"raise SystemExit({exit_code})"
+        return parent
+
+    def test_normal_success_and_failure_cleanup_background_processes(self):
+        for expected in (0, 7):
+            with self.subTest(exit_code=expected):
+                for name in ("child.ready", "child-survived"):
+                    (self.root / name).unlink(missing_ok=True)
+                self.plan["checks"] = [self.check("background", self.background_command(expected))]
+                code, receipt = self.run_plan()
+                self.assertEqual(code, 0 if expected == 0 else 1)
+                self.assertEqual(receipt["checks"][0]["exit_code"], expected)
+                self.assertIn(receipt["checks"][0]["cleanup"], ("posix_process_group", "windows_job"))
+                self.assertTrue((self.root / "child.ready").exists())
+                time.sleep(3.2)
+                self.assertFalse((self.root / "child-survived").exists())
+
+    def test_interrupt_cleans_background_process_and_skips_later_check(self):
+        signals = [None] if os.name == "nt" else [signal.SIGINT, signal.SIGTERM]
+        for signum in signals:
+            with self.subTest(signal=signum):
+                for name in ("child.ready", "child-survived", "later-ran"):
+                    (self.root / name).unlink(missing_ok=True)
+                self.plan["checks"] = [
+                    self.check("background", self.background_command()),
+                    self.check("later", "import pathlib; pathlib.Path('later-ran').touch()"),
+                ]
+                self.plan_path.write_text(json.dumps(self.plan), encoding="utf-8")
+                command = [sys.executable, str(RUNNER), "--root", str(self.root), "--plan", str(self.plan_path)]
+                options = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
+                runner = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, **options)
+                try:
+                    self.wait_for_file(self.root / "child.ready")
+                    if signum is None:
+                        runner.terminate()
+                        runner.communicate(timeout=10)
+                        self.assertNotEqual(runner.returncode, 0)
+                    else:
+                        runner.send_signal(signum)
+                        stdout, stderr = runner.communicate(timeout=10)
+                        self.assertEqual(stderr, "")
+                        self.assertEqual(runner.returncode, 128 + signum)
+                        receipt = json.loads(stdout)
+                        self.assertEqual(receipt["status"], "unknown")
+                        self.assertEqual(receipt["checks"][0]["cleanup"], "posix_process_group")
+                        self.assertEqual(receipt["checks"][1]["reason"], "interrupted")
+                    time.sleep(3.2)
+                    self.assertFalse((self.root / "child-survived").exists())
+                    self.assertFalse((self.root / "later-ran").exists())
+                finally:
+                    if runner.poll() is None:
+                        runner.kill()
+                        runner.communicate(timeout=10)
 
     def test_output_is_hashed_and_tails_are_opt_in_and_bounded(self):
         self.plan["checks"] = [self.check("output", "import sys; sys.stdout.buffer.write(b'x' * 6000 + bytes([10]))")]
