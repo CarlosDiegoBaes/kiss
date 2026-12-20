@@ -2,19 +2,29 @@
 
 *keep it simple stupid.*
 
-engineering should be hard for the agent, not the human.
+# kiss
 
-i don't think people should need to become experts in prompt engineering, context management, or agent orchestration just to build something good. that's work the agent should be doing.
+*keep it simple stupid.*
 
-kiss is my personal collection of claude code skills, subagents, engineering principles, and adaptive swarm workflows. the complexity lives underneath. the human should only need to explain what they want.
+engineering should be hard for the agent and simple for us.
+
+i don't think people should have to become experts in prompt engineering, context management, or agent orchestration just to build something good. the agent should be able to handle that on its own.
+
+kiss is my personal collection of claude code skills, subagents, engineering principles, and adaptive swarm workflows. the idea is to keep the complexity behind the scenes so people can focus on what they actually want to build.
 
 ## philosophy
 
-intelligence should absorb complexity, not redistribute it to the human.
+ai should make things simpler for the people using it.
 
-kiss is not a mandatory engineering pipeline. it chooses how much thinking, building and challenging a problem deserves. simple work stays simple; difficult work gets deep investigation, independent reasoning and falsifiable evidence. the human owns the destination, not the orchestration.
+kiss doesn't force every task through the same engineering process. simple problems should have simple solutions, while harder problems deserve more research, independent review, and thorough testing. the agent should know when each is necessary.
 
-success is measured by verified outcomes, fewer avoidable human interventions, fewer unnecessary agent calls, and fewer recurring mistakes — not by the size of the framework.
+the goal is to produce work that has been properly verified, requires less human intervention, avoids unnecessary agent calls, and doesn't repeat the same mistakes.
+
+## philosophy
+
+kiss doesn't follow a fixed engineering pipeline. it adapts to the problem at hand. simple tasks don't need elaborate workflows, and difficult ones deserve thorough research, independent review, and proper testing. the user decides what to build, and the agent figures out how to build it.
+
+what matters is whether the work has been verified, how often the user needs to step in, how efficiently agents are used, and whether the same mistakes keep happening. adding more to the framework doesn't necessarily make it better.
 
 read the [seven beliefs](BELIEFS.md).
 
