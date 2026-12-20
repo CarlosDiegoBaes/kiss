@@ -1,15 +1,15 @@
-"""Validate KISS configuration without third-party dependencies."""
+import ast
+from io import StringIO
+import json
 from pathlib import Path
 import re
-import json
 import sys
+import tokenize
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {"Read", "Grep", "Glob", "Bash", "Edit", "Write"}
 
 def fields(path):
-    # KISS uses flat, single-line frontmatter; reject ambiguous or duplicate
-    # fields rather than silently accepting a partial parse as validation.
     lines = path.read_text(encoding="utf-8").splitlines()
     if not lines or lines[0] != "---" or "---" not in lines[1:]:
         raise ValueError(f"{path}: missing frontmatter")
@@ -54,8 +54,6 @@ def validate(root):
             body = path.read_text(encoding="utf-8")
             if f.get("name") != path.parent.name or not f.get("description"):
                 errors.append(f"{path}: invalid name or description")
-            # Backticked lowercase kebab-case identifiers in SKILL.md name
-            # KISS agents or skills. Check all of them, not merely one hit.
             references = set(re.findall(r"`([a-z]+(?:-[a-z]+)+)`", body))
             if not references & agents.keys():
                 errors.append(f"{path}: no explicit agent reference")
@@ -76,9 +74,36 @@ def validate(root):
         errors.append(str(exc))
     return errors, len(agents), len(skills)
 
+def source_violations(path: Path) -> list[str]:
+    violations = []
+    try:
+        with tokenize.open(path) as file:
+            source = file.read()
+        tree = ast.parse(source, filename=str(path))
+        compile(tree, str(path), "exec")
+        for token in tokenize.generate_tokens(StringIO(source).readline):
+            if token.type == tokenize.COMMENT:
+                violations.append(f"{path}:{token.start[0]}: code comment")
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                if ast.get_docstring(node, clean=False) is not None:
+                    violations.append(f"{path}:{node.body[0].lineno}: narrative docstring")
+    except (OSError, SyntaxError, UnicodeError, tokenize.TokenError) as exc:
+        violations.append(f"{path}: could not check Python source: {exc}")
+    return sorted(violations)
+
+
+def validate_source(root: Path) -> list[str]:
+    paths = sorted(path for directory in ("scripts", "tests", ".claude/skills")
+                   for path in (root / directory).rglob("*.py"))
+    return [violation for path in paths for violation in source_violations(path)]
+
+
 if __name__ == "__main__":
     errors, agents, skills = validate(ROOT)
-    for error in errors:
+    source_errors = validate_source(ROOT)
+    for error in errors + source_errors:
         print(error, file=sys.stderr)
-    print(f"{agents} agents, {skills} skills, {len(errors)} configuration errors")
-    sys.exit(bool(errors))
+    print(f"{agents} agents, {skills} skills, {len(errors)} configuration errors, "
+          f"{len(source_errors)} source violations")
+    sys.exit(bool(errors or source_errors))

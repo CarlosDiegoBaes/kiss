@@ -12,11 +12,11 @@ Current design, behavior constraints and baseline checks.
 For delegated work, start `complexity-reducer` as applicable; skip delegation when direct execution suffices.
 
 ## Procedure
-1. Inventory dependencies, abstractions and steps.
+1. Inspect the task-owned diff, its callers and invariants. Inventory dead/duplicated code, needless wrappers, fallbacks on validated paths, speculative abstractions, suppressions, narrative comments/docstrings and dependencies.
 2. Identify the cost and purpose of each candidate.
-3. Propose simpler alternatives preserving behavior.
-4. Apply scoped changes only if authorized.
-5. Run regression checks and compare complexity.
+3. Prefer deletion or clearer executable structure over another abstraction or explanatory comment. Preserve required boundary validation, recovery, compatibility, licensing and tool directives.
+4. Apply scoped changes within authorization; if a behavior is wrong, fix its cause rather than documenting an excuse. Do not delete pre-existing comments or unrelated code without authorization.
+5. Rerun original acceptance tests and relevant adverse cases; compare diff and complexity against the baseline. Flag any unresolved finding as a verification gap.
 
 ## Prevent the default mistake
 Do not remove security, accessibility or error handling merely to reduce lines.

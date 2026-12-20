@@ -41,7 +41,7 @@ This is an experimental, instruction-driven configuration with an optional deter
 
 ## anti-shortcut engineering
 
-KISS includes targeted workflows for root-cause fixes, runtime verification, test challenges, impact tracing and enforceable lessons. Inspired by the engineering-discipline ideas in [pstack](https://github.com/cursor/plugins/tree/main/pstack); these are independently written KISS instructions, not a bundled copy. The optional [verification runner](.claude/skills/verify-everything/RUNNER.md) records real command exit results and declared input hashes, rejecting failed, missing or inconclusive command evidence. It is not a sandbox, semantic correctness oracle or automatic deployment gate. Runtime enforcement of Claude Code behavior is not guaranteed.
+KISS includes targeted workflows for root-cause fixes, runtime verification, test challenges, impact tracing and enforceable lessons. Inspired by the engineering-discipline ideas in [pstack](https://github.com/cursor/plugins/tree/main/pstack); these are independently written KISS instructions, not a bundled copy. Verification is a bounded repair loop: reproduce failures, fix causes, remove task-introduced slop and rerun the original acceptance checks. Write self-explanatory code with no new explanatory comments or narrative docstrings; preserve existing human-authored comments and mandatory directives. The optional [verification runner](.claude/skills/verify-everything/RUNNER.md) records real command exit results and declared input hashes, rejecting failed, missing or inconclusive command evidence. It is not a sandbox, semantic correctness oracle or automatic deployment gate. Runtime enforcement of Claude Code behavior is not guaranteed.
 
 ## contributing
 
@@ -51,4 +51,4 @@ MIT licensed.
 
 ## check it
 
-Run `python3 scripts/check.py` and `python3 -m unittest discover -s tests` from the repository root. CI runs both on pushes and pull requests. These checks validate configuration and the local verification runner, not model behavior. See [evaluations](evaluations/README.md) for the runtime comparison protocol.
+Run `python3 scripts/check.py` and `python3 -m unittest discover -s tests` from the repository root. CI runs both on pushes and pull requests. These checks validate configuration, the local verification runner, and the absence of comments/narrative docstrings in KISS-owned Python source using language-aware parsing. They do not verify all slop or model behavior in arbitrary projects. See [evaluations](evaluations/README.md) for the runtime comparison protocol.

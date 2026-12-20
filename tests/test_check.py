@@ -1,7 +1,8 @@
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.check import validate
+from scripts.check import source_violations, validate, validate_source
 
 class ValidationTests(unittest.TestCase):
     def test_repository(self):
@@ -25,7 +26,6 @@ class ValidationTests(unittest.TestCase):
             self.assertTrue(any("unexpected write tools" in e for e in errors))
 
     def fixture(self):
-        import shutil
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         root = Path(directory.name)
@@ -58,3 +58,33 @@ class ValidationTests(unittest.TestCase):
         (root / ".claude/settings.json").write_text("[]", encoding="utf-8")
         errors, _, _ = validate(root)
         self.assertTrue(any("must contain a JSON object" in error for error in errors))
+
+
+class SourceValidationTests(unittest.TestCase):
+    def inspect(self, source):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "example.py"
+            path.write_text(source, encoding="utf-8")
+            return source_violations(path)
+
+    def test_repository_has_no_prose_comments_or_docstrings(self):
+        self.assertEqual(validate_source(Path(__file__).resolve().parents[1]), [])
+
+    def test_comment_is_rejected_even_when_code_is_valid(self):
+        errors = self.inspect("value = 1  # explanation instead of behavior\n")
+        self.assertEqual(len(errors), 1)
+        self.assertIn(":1: code comment", errors[0])
+
+    def test_hash_inside_string_is_not_a_comment(self):
+        self.assertEqual(self.inspect('value = "# not a comment"\n'), [])
+
+    def test_narrative_docstrings_cannot_bypass_comment_policy(self):
+        errors = self.inspect('"""module prose"""\ndef run():\n    """function prose"""\n    return 1\n')
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(all("narrative docstring" in error for error in errors))
+
+    def test_invalid_python_is_not_silently_accepted(self):
+        for source in ("def broken(\n", "return 1\n"):
+            with self.subTest(source=source):
+                errors = self.inspect(source)
+                self.assertTrue(any("could not check Python source" in error for error in errors))

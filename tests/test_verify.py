@@ -1,4 +1,3 @@
-"""Behavioral CLI tests for the optional evidence runner."""
 import hashlib
 import json
 from pathlib import Path
@@ -30,11 +29,13 @@ class VerificationTests(unittest.TestCase):
             "argv": [sys.executable, "-c", program], **extra,
         }
 
-    def run_plan(self, include_output=False, raw=None):
+    def run_plan(self, include_output=False, raw=None, expect_plan_sha256=None):
         self.plan_path.write_text(raw if raw is not None else json.dumps(self.plan), encoding="utf-8")
         command = [sys.executable, str(RUNNER), "--root", str(self.root), "--plan", str(self.plan_path)]
         if include_output:
             command.append("--include-output")
+        if expect_plan_sha256 is not None:
+            command.extend(["--expect-plan-sha256", expect_plan_sha256])
         process = subprocess.run(command, capture_output=True, text=True, timeout=15)
         self.assertEqual(process.stderr, "")
         return process.returncode, json.loads(process.stdout)
@@ -141,6 +142,21 @@ class VerificationTests(unittest.TestCase):
             sys.executable, "-c", "import sys; assert sys.argv[1] == 'a; b'", "a; b"
         ]
         self.assertEqual(self.run_plan()[0], 0)
+
+    def test_repair_runs_reject_changed_acceptance_plan_before_execution(self):
+        code, receipt = self.run_plan()
+        self.assertEqual(code, 0)
+        original_digest = receipt["plan_sha256"]
+        self.source.write_text("broken", encoding="utf-8")
+        code, receipt = self.run_plan(expect_plan_sha256=original_digest)
+        self.assertEqual(code, 1)
+        self.plan["checks"][0]["argv"] = [
+            sys.executable, "-c", "open('unexpected.txt', 'w').write('oops')"
+        ]
+        code, receipt = self.run_plan(expect_plan_sha256=original_digest)
+        self.assertEqual(code, 2)
+        self.assertIn("acceptance plan changed", receipt["reason"])
+        self.assertFalse((self.root / "unexpected.txt").exists())
 
     def test_output_is_hashed_and_tails_are_opt_in_and_bounded(self):
         self.plan["checks"] = [self.check("output", "import sys; sys.stdout.buffer.write(b'x' * 6000 + bytes([10]))")]

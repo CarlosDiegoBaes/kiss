@@ -1,8 +1,3 @@
-"""Run explicitly approved acceptance commands and report process evidence.
-
-This is an evidence collector, not a sandbox, test oracle or deployment gate.
-It runs commands with the caller's permissions and never runs a shell implicitly.
-"""
 from __future__ import annotations
 
 import argparse
@@ -137,6 +132,10 @@ def run_check(root: Path, check: dict[str, Any], include_output: bool) -> dict[s
     return result
 
 
+def plan_digest(plan: dict[str, Any]) -> str:
+    return hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
+
+
 def verify(root: Path, plan: dict[str, Any], include_output: bool = False) -> dict[str, Any]:
     before = fingerprint(root, plan["inputs"])
     results = []
@@ -173,7 +172,7 @@ def verify(root: Path, plan: dict[str, Any], include_output: bool = False) -> di
         "schema_version": 1,
         "status": status,
         "scope": "declared command exit results only; semantic adequacy requires review",
-        "plan_sha256": hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest(),
+        "plan_sha256": plan_digest(plan),
         "input_sha256": before,
         "input_integrity": integrity,
         "requirements": requirements,
@@ -182,16 +181,20 @@ def verify(root: Path, plan: dict[str, Any], include_output: bool = False) -> di
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Run approved acceptance checks and collect command evidence.")
     parser.add_argument("--root", type=Path, required=True, help="authorized working directory")
     parser.add_argument("--plan", type=Path, required=True, help="reviewed JSON acceptance plan")
+    parser.add_argument("--expect-plan-sha256", help="reject a modified acceptance plan before executing any commands")
     parser.add_argument("--include-output", action="store_true", help="include local output tails (may contain sensitive data)")
     args = parser.parse_args()
     try:
         root = args.root.resolve(strict=True)
         if not root.is_dir():
             raise ValueError("--root is not a directory")
-        receipt = verify(root, read_plan(args.plan), args.include_output)
+        plan = read_plan(args.plan)
+        if args.expect_plan_sha256 is not None and plan_digest(plan) != args.expect_plan_sha256:
+            raise ValueError("acceptance plan changed; restore the original plan before repair verification")
+        receipt = verify(root, plan, args.include_output)
     except (OSError, ValueError, RuntimeError) as exc:
         print(json.dumps({"schema_version": 1, "status": "unknown", "reason": str(exc)}, indent=2))
         return 2
