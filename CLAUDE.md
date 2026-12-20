@@ -1,6 +1,6 @@
 # KISS
 
-Read [BELIEFS.md](BELIEFS.md) and [orchestration/README.md](orchestration/README.md) for substantial work. Use [/kiss](.claude/skills/kiss/SKILL.md) to route it.
+Use [/kiss](.claude/skills/kiss/SKILL.md) for substantial work; keep simple work direct. The [seven beliefs](BELIEFS.md) guide both.
 
 ## Ask once, then execute
 
@@ -14,4 +14,4 @@ Remove introduced dead or duplicated code, speculative abstractions, unnecessary
 
 ## Deliver
 
-Use [verify-everything](.claude/skills/verify-everything/SKILL.md) for substantial work. Do not add agents/skills or modify shared instructions without a demonstrated gap and authorization.
+Verify actual behavior against the original requirements before claiming completion. Use [verify-everything](.claude/skills/verify-everything/SKILL.md) for unresolved evidence or consequential work. Do not add agents/skills or modify shared instructions without a demonstrated gap and authorization.

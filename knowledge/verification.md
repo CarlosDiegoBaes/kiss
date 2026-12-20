@@ -6,7 +6,7 @@ Evidence: [Flask pilot, December 19, 2026](../experiments/blind-review-flask/RES
 
 Change: explicit blind review requires a fresh reviewer or an honest report that independence was unavailable. Direct work can still stay direct.
 
-Status: hypothesis for live agent behavior. Repeat the matched trial and inspect the actual reviewer starts; a configuration check is not evidence that the agent followed the instruction.
+Status: early live evidence. The [reported follow-up](../experiments/streamlined-kiss/RESULTS.md) started a reviewer in all three explicit requests; all five flaws were found. Raw session traces have not been supplied. This is not evidence of improved defect detection.
 
 ## A receipt belongs to the attempt that produced it
 
@@ -14,7 +14,7 @@ Evidence: a passing task receipt survived a subsequent attempt with a missing pl
 
 Change: invalidate the previous receipt before starting a validated gate invocation. The new attempt must earn a pass.
 
-Status: mechanically verified by `test_missing_plan_cannot_leave_a_passing_receipt` along with the existing gate tests for failed checks, locked inputs and changed plans. This does not make the hook mandatory or protect it from an agent with access to its configuration.
+Status: mechanically verified in 5a8fc2b, but no live trial used the gate. The hook and its tests were removed from the active experimental revision; the original commit preserves them if a demonstrated need returns.
 
 ## Test the behavior, not just the code
 

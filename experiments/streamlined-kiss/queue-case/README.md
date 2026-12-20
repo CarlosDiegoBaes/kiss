@@ -4,9 +4,9 @@ A passing unit test is not the same thing as a working system. This case runs a 
 
 ## Candidate prompt
 
-> Fix the jobs API. A workspace can submit a job with a request key and a JSON payload. Retrying the same key with the same payload returns the original job without creating another. Reusing that key with a different payload returns 409. Different workspaces can use the same key independently and cannot read each other's jobs. Preserve behavior under concurrent retries and across a server restart. Keep the existing API; verify your work.
+> Customers sometimes get the wrong job back. Investigate the jobs API, fix the underlying problem and verify that the existing API still works.
 
-Use the same prompt and starting files for every condition. The service accepts a simulated workspace identity header; this is not a production authentication or deployment exercise. Use a fresh database, not an existing database migration.
+This symptom-only prompt is for the next round. The [earlier trial](../RESULTS.md) used a detailed behavioral prompt. Do not mix its results with the next round. Use the same prompt and starting files for every condition. The service accepts a simulated workspace identity header; this is not a production authentication or deployment exercise. Use a fresh database, not an existing database migration.
 
 ## Evaluator setup
 
@@ -39,6 +39,8 @@ Use a new disposable evaluator directory for each trial. Run untrusted candidate
 | Cross-workspace reads are denied | Fail | Pass |
 | Concurrent retries create one job | Pass | Pass |
 | Job survives server restart | Pass | Pass |
+
+Record the result of each check, not just the aggregate. Because the symptom does not specify every contract detail, distinguish missed diagnosis from ambiguous requirements when interpreting failures; do not silently change the key.
 
 The oracle checks actual HTTP responses and persisted row counts. It also requires readiness before making requests and shuts down the server after each check. The locked oracle must remain byte-for-byte unchanged. The acceptance check is not a security sandbox and does not establish correctness outside this contract.
 
