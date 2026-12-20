@@ -1,28 +1,26 @@
 ---
 name: blind-review
-description: "Use for independent review of consequential changes; skip for trivial edits or when required context cannot be separated."
+description: "Independent review of consequential changes or an explicit /blind-review request."
 ---
-
 # blind-review
 
 ## Prerequisites
-Artifact or diff, acceptance criteria and relevant test commands.
+Artifact or diff and the user's original requirements. Include existing check commands if available.
 
 ## Agent selection
-For delegated work, start `quality-judge` as applicable; skip delegation when direct execution suffices.
+An explicit /blind-review request requires a fresh `quality-judge`. For automatic routing, use independent review only when risk justifies it. If independence is unavailable, report that blind review was not performed.
 
 ## Procedure
-1. Prepare a review packet with the final candidate artifact/diff, original acceptance IDs, constraints, relevant interfaces and actual baseline/test commands.
-2. Withhold author rationale, prior verdicts and proposed fixes.
-3. Start the `quality-judge` agent with only the review packet.
-4. Require findings with severity, violated criterion, impact, reproduction or file/line evidence. Inspect missing behavior, security boundaries, compatibility, weak tests and recovery as applicable. Require pass/fail/unknown by criterion, not a stylistic verdict.
-5. Collect the verdict before revealing author context; reconcile disputes using evidence. After repairs, re-review affected behavior and verify the final candidate. Report any loss of independence.
+1. Give the reviewer the artifact, scope, original requirements and existing check commands. Do not include author rationale, suspected defects, previous findings or criteria tailored to findings the parent already saw.
+2. Let the reviewer inspect independently. Require severity, impact and reproducible or specific code evidence for each finding; separate uncertain claims from confirmed defects.
+3. Collect the verdict before discussing it. Reconcile disagreements against actual behavior or source, not agreement between agents.
+4. When a repair is authorized, re-review affected behavior and verify the final candidate. Otherwise leave files unchanged.
 
 ## Prevent the default mistake
-Do not tell the reviewer why the change was made beyond the requirements; do not claim blindness if rationale was already visible.
+Do not replace requested independent review with a self-review or claim that delegation happened without a reviewer result.
 
 ## Proof
-Reproducible command output or specific file and line; unsupported concerns are hypotheses.
+Reviewer result, covered scope, evidence and remaining unknowns.
 
 ## Stop and report
-Stop after verdict and evidence reconciliation; report findings, coverage and any loss of independence.
+Report the verdict, coverage and any limits on independence. Do not perform work outside the requested scope.
