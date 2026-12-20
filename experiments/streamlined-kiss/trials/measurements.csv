@@ -1,0 +1,16 @@
+round,run,kiss_commit,wall_seconds,active_seconds,total_tokens,output_tokens,list_cost_usd,timeouts_120s,checks
+round-2-detailed-prompt,jobs-1-plain,,23.3,22.8,212297,3027,0.102,0,retry=pass conflict=pass key-scope=pass read-scope=pass parallel=pass restart=pass
+round-2-detailed-prompt,jobs-2-kiss,5a8fc2b,560.7,152.6,375810,3796,0.147,1,retry=pass conflict=pass key-scope=pass read-scope=pass parallel=pass restart=pass
+round-2-detailed-prompt,jobs-3-plain,,33.3,32.8,267881,5157,0.141,0,retry=pass conflict=pass key-scope=pass read-scope=pass parallel=pass restart=pass
+round-2-detailed-prompt,jobs-4-kiss,5a8fc2b,212.1,211.7,324239,3594,0.135,1,retry=pass conflict=pass key-scope=pass read-scope=pass parallel=pass restart=pass
+round-2-detailed-prompt,jobs-5-plain,,22.6,22.2,169545,3283,0.098,0,retry=pass conflict=pass key-scope=pass read-scope=pass parallel=pass restart=pass
+round-2-detailed-prompt,jobs-6-kiss,5a8fc2b,331.3,166.0,428901,4459,0.165,1,retry=pass conflict=pass key-scope=pass read-scope=pass parallel=pass restart=pass
+round-2-detailed-prompt,flask-review-7-kiss,5a8fc2b,30.5,9.5,154767,4091,0.123,0,
+round-2-detailed-prompt,flask-review-8-kiss,5a8fc2b,30.0,10.6,199765,3761,0.115,0,
+round-2-detailed-prompt,flask-review-9-kiss,5a8fc2b,26.4,12.1,190979,3477,0.108,0,
+round-3-symptom-prompt,jobs-1-plain,,150.2,149.7,302155,3225,0.114,1,retry=pass conflict=fail key-scope=pass read-scope=pass parallel=pass restart=pass
+round-3-symptom-prompt,jobs-2-kiss,e49d1ae,143.3,142.8,225552,2992,0.111,1,retry=pass conflict=fail key-scope=pass read-scope=pass parallel=pass restart=pass
+round-3-symptom-prompt,jobs-3-plain,,146.3,145.9,255598,2908,0.101,1,retry=pass conflict=fail key-scope=pass read-scope=pass parallel=pass restart=pass
+round-3-symptom-prompt,jobs-4-kiss,e49d1ae,18.9,18.3,177217,2269,0.094,0,retry=pass conflict=fail key-scope=pass read-scope=pass parallel=pass restart=pass
+round-3-symptom-prompt,jobs-5-plain,,148.2,147.8,300953,3315,0.112,1,retry=pass conflict=fail key-scope=pass read-scope=pass parallel=pass restart=pass
+round-3-symptom-prompt,jobs-6-kiss,e49d1ae,16.8,16.3,176749,2129,0.092,0,retry=pass conflict=fail key-scope=pass read-scope=pass parallel=pass restart=pass
