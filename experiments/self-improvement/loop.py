@@ -69,7 +69,7 @@ def snapshot(repo, commit, destination):
 
 
 def manifest(root):
-    return {str(p.relative_to(root)): file_digest(p) for p in root.rglob("*") if p.is_file()}
+    return {p.relative_to(root).as_posix(): file_digest(p) for p in root.rglob("*") if p.is_file()}
 
 
 def invoke(command, request, folder, timeout, cancellation, guard):
@@ -178,7 +178,7 @@ def evolve(repo, commit, plan_path, out, cancellation):
             shutil.copytree(baseline, candidate)
             (candidate / target).write_text(proposal["replacement"], encoding="utf-8")
             after = manifest(candidate)
-            if before.keys() != after.keys() or {p for p in before if before[p] != after[p]} != {str(target)}:
+            if before.keys() != after.keys() or {p for p in before if before[p] != after[p]} != {target.as_posix()}:
                 raise ValueError("Proposal changed more than the approved skill.")
             errors, _, _ = validate(candidate)
             if errors:
@@ -205,7 +205,7 @@ def evolve(repo, commit, plan_path, out, cancellation):
                         result = score(result, checks, trial / "evaluation")
                         results[version] = result
                         records.append({"case": case, "repeat": repeat, "version": version,
-                                        "receipt": str(trial.relative_to(out)), "result": result})
+                                        "receipt": trial.relative_to(out).as_posix(), "result": result})
                         save(folder / "trials.json", records)
                     pairs[case, repeat] = results["baseline"], results["candidate"]
             guard()
@@ -213,13 +213,13 @@ def evolve(repo, commit, plan_path, out, cancellation):
                 raise ValueError("Baseline or candidate changed during evaluation.")
             decision = decide(pairs)
             report["rounds"].append({"round": number, "decision": decision,
-                                     "candidate": str(candidate.relative_to(out)), "sha256": after[str(target)]})
+                                     "candidate": candidate.relative_to(out).as_posix(), "sha256": after[target.as_posix()]})
             if decision == "retain":
                 baseline = candidate
             save(out / "report.json", report)
         guard()
         report["status"] = "complete"
-        report["retained"] = str(baseline.relative_to(out))
+        report["retained"] = baseline.relative_to(out).as_posix()
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         report["reason"] = str(error)
         report["status"] = "unknown"
