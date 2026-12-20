@@ -12,7 +12,7 @@ kiss is my personal collection of claude code skills, subagents, engineering pri
 
 intelligence should absorb complexity, not redistribute it to the human.
 
-kiss is not a mandatory engineering pipeline. it chooses how much thinking, building and challenging a problem deserves. simple work stays simple; difficult work gets independent reasoning and evidence. the human owns the destination, not the orchestration.
+kiss is not a mandatory engineering pipeline. it chooses how much thinking, building and challenging a problem deserves. simple work stays simple; difficult work gets deep investigation, independent reasoning and falsifiable evidence. the human owns the destination, not the orchestration.
 
 success is measured by verified outcomes, fewer avoidable human interventions, fewer unnecessary agent calls, and fewer recurring mistakes — not by the size of the framework.
 
@@ -37,11 +37,11 @@ Try `/kiss` followed by your task. For an existing project, review and copy the 
 - [beliefs](BELIEFS.md) and [orchestration](orchestration/README.md).
 - [evaluation plan](evaluations/README.md).
 
-This is an experimental, instruction-driven configuration, not a standalone runtime. Actual concurrency, isolation and tool access depend on your Claude Code environment. No performance improvements are claimed yet.
+This is an experimental, instruction-driven configuration with an optional deterministic command evidence runner, not a standalone runtime. Actual concurrency, isolation and tool access depend on your Claude Code environment. No performance improvements are claimed yet.
 
 ## anti-shortcut engineering
 
-KISS includes targeted workflows for root-cause fixes, runtime verification, test challenges, impact tracing and enforceable lessons. Inspired by the engineering-discipline ideas in [pstack](https://github.com/cursor/plugins/tree/main/pstack); these are independently written KISS instructions, not a bundled copy. Automated enforcement is a future direction, not an existing guarantee.
+KISS includes targeted workflows for root-cause fixes, runtime verification, test challenges, impact tracing and enforceable lessons. Inspired by the engineering-discipline ideas in [pstack](https://github.com/cursor/plugins/tree/main/pstack); these are independently written KISS instructions, not a bundled copy. The optional [verification runner](.claude/skills/verify-everything/RUNNER.md) records real command exit results and declared input hashes, rejecting failed, missing or inconclusive command evidence. It is not a sandbox, semantic correctness oracle or automatic deployment gate. Runtime enforcement of Claude Code behavior is not guaranteed.
 
 ## contributing
 
@@ -51,4 +51,4 @@ MIT licensed.
 
 ## check it
 
-Run `python3 scripts/check.py` and `python3 -m unittest discover -s tests` from the repository root. CI runs both on pushes and pull requests. These checks validate configuration, not model behavior. See [evaluations](evaluations/README.md) for the runtime comparison protocol.
+Run `python3 scripts/check.py` and `python3 -m unittest discover -s tests` from the repository root. CI runs both on pushes and pull requests. These checks validate configuration and the local verification runner, not model behavior. See [evaluations](evaluations/README.md) for the runtime comparison protocol.

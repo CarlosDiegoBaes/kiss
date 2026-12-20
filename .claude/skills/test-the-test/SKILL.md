@@ -13,10 +13,10 @@ For delegated work, start `test-challenger` as applicable; skip delegation when 
 
 ## Procedure
 1. Identify the behavior each test claims to protect.
-2. Check assertions observe public behavior rather than incidental internals.
-3. Introduce a temporary targeted fault in isolation or use mutation tooling.
+2. Check actual test execution and meaningful assertions observe public behavior rather than incidental internals. Reject skipped tests, tautologies, broad catch-and-pass handlers or mocked boundaries claimed as real integration.
+3. Introduce a temporary targeted fault representing the claimed regression in an authorized disposable copy, or use mutation tooling. Do not alter shared production files.
 4. Run the test and confirm the fault is detected.
-5. Restore the fault and rerun the test.
+5. Restore the original correct code and rerun the test; distinguish unrelated infrastructure failures from detection of the targeted fault.
 6. Inspect boundary and negative cases.
 
 ## Prevent the default mistake

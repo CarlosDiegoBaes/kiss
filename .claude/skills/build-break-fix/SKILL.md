@@ -12,13 +12,13 @@ Acceptance criteria, baseline test results, authorized test environment and rele
 For delegated work, start `implementation-agent` and `failure-hunter` as applicable; skip delegation when direct execution suffices.
 
 ## Procedure
-1. Run baseline checks and record pre-existing failures.
-2. Implement the smallest complete change and record changed files.
-3. Start `failure-hunter` with the artifact, criteria and test surface.
+1. Trace existing behavior and run baseline checks; record pre-existing failures. Freeze acceptance IDs and negative cases. For a regression, demonstrate a meaningful failing test before the fix where feasible.
+2. Implement the smallest complete change, preserving public contracts unless intentionally changed. Record changed files and why the design fits the evidence.
+3. For consequential/risky changes use `failure-hunter` on the candidate artifact, criteria and actual boundary; otherwise exercise appropriate adverse scenarios directly.
 4. Exercise happy paths, invalid inputs, boundary values, state transitions, permissions and relevant concurrency or recovery cases.
 5. Record reproducible failures with severity and expected versus actual behavior.
-6. Repair only confirmed failures; rerun failing tests and affected regression checks.
-7. Repeat within two repair rounds; finish with verify-everything using the same checklist and evidence.
+6. Repair confirmed failures at their cause; rerun failing tests and affected regression checks. Do not accept a disappearing symptom without checking the underlying invariant.
+7. Repeat within two repair rounds; finish with verify-everything on the final integrated candidate, using the same acceptance IDs. Obtain independent review for consequential work; invalidate affected evidence after repairs.
 
 ## Prevent the default mistake
 Do not let the builder grade its own work as independent review; never weaken tests just to pass or test destructive behavior outside authorized scope.
@@ -27,7 +27,7 @@ Do not let the builder grade its own work as independent review; never weaken te
 Commands, exit status, reproducible cases, file/line references and before/after results.
 
 ## Stop and report
-Stop when critical criteria pass or budget is exhausted; report unresolved defects and untested surfaces.
+Stop when all essential criteria have adequate evidence and blocking findings are resolved, or budget is exhausted; report unresolved defects and untested surfaces.
 
 ## Failure priorities
 - Prioritize data loss, authorization bypass, crashes and broken core flows over cosmetic issues.

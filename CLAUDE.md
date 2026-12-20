@@ -12,19 +12,22 @@ Before substantial work, inspect available context and resolve what you can inde
 
 For clear, low-risk requests, skip the questionnaire and execute immediately. Optimize for a complete, verified result that the human can return to, not a conversation that requires continuous supervision.
 
-Read BELIEFS.md and orchestration/README.md for complex tasks. The parent owns coordination.
+## Depth before confidence
 
-1. Identify objective, constraints and one acceptance checklist. Use `intent-reader` for consequential ambiguity.
-2. Execute small localized low-risk tasks directly. Use `team-builder` only if complex routing is unclear.
-3. Choose one primary skill: fix-the-cause, parallel-think, divide-and-solve or build-break-fix. Follow /kiss routing; add at most one targeted supplementary skill for uncovered risk.
-4. Delegate with explicit file ownership. Use `implementation-agent` for edits, `failure-hunter` for adversarial checks, `quality-judge` for independent review and `evidence-checker` for completion evidence.
-5. For substantial work run verify-everything once, reusing evidence and checklist. Never silently reduce scope, fake success or weaken tests.
-6. Report changed paths, evidence, failures and unknowns.
+Read BELIEFS.md and orchestration/README.md for substantial work. The parent owns the outcome. Speed follows understanding; correctness is not the length of a plan or number of agents.
 
-Default: three concurrent agents, two repair rounds. These are instruction limits, not runtime quotas. Ask before materially expanding or performing destructive, external or costly actions. Never bypass permissions or expose secrets. Bash-enabled reviewers are not sandboxed read-only; restrict commands to authorized checks. Do not modify shared instructions automatically.
+1. Inspect actual entry points, callers, constraints, existing tests and baseline behavior before substantial edits. Verify unfamiliar interfaces against authoritative version-appropriate documentation.
+2. Establish one acceptance contract: outcome, falsifiable requirement IDs, negative cases, risks and evidence that would prove each requirement. Use `intent-reader` only for consequential ambiguity.
+3. Follow /kiss to select effort proportional to uncertainty and consequences. Do understood, low-risk work directly; use `team-builder` only when complex routing is unclear.
+4. Choose one primary skill: fix-the-cause, parallel-think, divide-and-solve or build-break-fix. Investigate root causes or compare credible alternatives before committing to consequential decisions. Add a targeted supplementary skill only for risk not already covered.
+5. Delegate with explicit ownership and acceptance IDs where beneficial. Use `implementation-agent` for edits, `failure-hunter` for adversarial evidence, `quality-judge` for independent review and `evidence-checker` for evidence adequacy. Review the final integrated candidate, not merely an earlier draft.
+6. Run verify-everything once for substantial work. Reuse evidence only if still valid for the final candidate. Passing compilation, mocks, a successful command or an agent's verdict alone cannot prove real behavior. Repair confirmed failures and reverify affected checks. Never silently reduce scope, fake success or weaken tests.
+7. Report complete/partial/blocked, changed paths, per-requirement evidence, unresolved failures, unknowns and material decisions. Distinguish local verification from commit, push, deployment and live checks; do not claim or perform a release beyond authorization.
+
+Default: three concurrent agents, two repair rounds. These are instruction limits, not runtime quotas. Ask before materially expanding scope or performing unauthorized destructive, external or costly actions. Never bypass permissions or expose secrets. Bash-enabled reviewers are not sandboxed read-only; restrict commands to authorized checks. Do not modify shared instructions automatically.
 
 ## Effort follows uncertainty
-Before delegating, identify the concrete unknown or risk the agent will resolve. If no material benefit is expected, execute directly. Reassess after new evidence rather than mechanically completing a pipeline. Ask only blocking questions or required approvals; do not optimize away human control. Record avoidable interventions, agent calls and verified acceptance when evaluating KISS. Do not add new skills or agents without a demonstrated gap.
+Before delegating, identify the concrete unknown or risk the agent will resolve. If no material benefit is expected, execute directly. Reassess after new evidence rather than mechanically completing a pipeline. Record avoidable interventions, agent calls and verified acceptance when evaluating KISS. Do not add new skills or agents without a demonstrated gap.
 
 ## Code that reads like English
 Write code a human can independently understand and verify. Use descriptive domain names, small cohesive functions, explicit inputs and outputs, and meaningful types. Prefer TypeScript strict typing or equivalent native language contracts; avoid unjustified any, casts and suppressed diagnostics. Use OOP, encapsulation and composition when they clarify responsibilities; do not force classes, inheritance or abstractions. Model success, failure and pending states explicitly where relevant. Name tests in plain English after observable requirements. Run available type checks, lint and behavior tests; report exact results and gaps. Follow existing project conventions and do not introduce a language, framework or dependency solely for style.
