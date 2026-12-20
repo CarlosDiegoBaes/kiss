@@ -4,4 +4,5 @@ Document hypotheses, setup, observations and limitations. Keep experimental chan
 
 - [Flask blind-review pilot](blind-review-flask/README.md): tied detection, higher KISS resource usage; study limitations documented.
 
-- [Self-improvement loop](self-improvement/README.md): bounded, independent evaluation of proposed skill changes; no live results yet.
+- [BIDOOF real project trial](streamlined-kiss/bidoof/README.md): the next live comparison.
+- [Self-improvement prototype](https://github.com/CarlosDiegoBaes/kiss/tree/b2ea1d137102fdd68c84f4bacd8074b47650c0b6/experiments/self-improvement): set aside until a real evaluation shows a reason to use it. The archived proposer uses `--bare`, which [does not use subscription login](https://code.claude.com/docs/en/headless#start-faster-with-bare-mode); Anthropic API use in that mode requires API authentication. No live improvement has been demonstrated.
