@@ -3,7 +3,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
+import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -12,6 +15,8 @@ from typing import Any
 
 DEFAULT_TIMEOUT = 120
 OUTPUT_LIMIT = 4000
+PATTERN_OUTPUT_LIMIT = 8 * 1024 * 1024
+PATTERN_FIELDS = ("must_match", "must_not_match")
 
 
 def unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -42,8 +47,12 @@ def unique_strings(value: Any, label: str) -> list[str]:
 
 def read_plan(path: Path) -> dict[str, Any]:
     plan = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
-    require_keys(plan, {"requirements", "inputs", "checks"}, set(), "plan")
+    require_keys(plan, {"requirements", "inputs", "checks"}, {"locked_inputs"}, "plan")
     unique_strings(plan["inputs"], "inputs")
+    if "locked_inputs" in plan:
+        locked = unique_strings(plan["locked_inputs"], "locked_inputs")
+        if set(locked) - set(plan["inputs"]):
+            raise ValueError("locked_inputs must be an exact subset of inputs")
     requirements = plan["requirements"]
     if not isinstance(requirements, dict) or not requirements or not all(
         nonempty_string(key) and nonempty_string(value) for key, value in requirements.items()
@@ -54,7 +63,7 @@ def read_plan(path: Path) -> dict[str, Any]:
         raise ValueError("checks: expected a list")
     ids: set[str] = set()
     for check in checks:
-        require_keys(check, {"id", "requirements", "argv"}, {"timeout_seconds"}, "check")
+        require_keys(check, {"id", "requirements", "argv"}, {"timeout_seconds", *PATTERN_FIELDS}, "check")
         check_id = check["id"]
         if not nonempty_string(check_id) or check_id in ids:
             raise ValueError("check: missing or duplicate ID")
@@ -70,6 +79,14 @@ def read_plan(path: Path) -> dict[str, Any]:
         timeout = check.get("timeout_seconds", DEFAULT_TIMEOUT)
         if type(timeout) is not int or not 1 <= timeout <= 3600:
             raise ValueError(f"{check_id}: timeout_seconds must be an integer from 1 to 3600")
+        for field in PATTERN_FIELDS:
+            if field in check:
+                if not nonempty_string(check[field]):
+                    raise ValueError(f"{check_id}: {field} must be a nonempty regex string")
+                try:
+                    re.compile(check[field])
+                except re.error as exc:
+                    raise ValueError(f"{check_id}: invalid {field}: {exc}") from exc
     return plan
 
 
@@ -106,6 +123,49 @@ def inspect_output(stream: Any, include_output: bool) -> dict[str, Any]:
     return summary
 
 
+def terminate_timed_out_check(process: subprocess.Popen) -> str:
+    if os.name == "nt":
+        system_root = os.environ.get("SystemRoot")
+        if not system_root:
+            raise OSError("Windows SystemRoot is unavailable")
+        taskkill = Path(system_root) / "System32" / "taskkill.exe"
+        result = subprocess.run(
+            [str(taskkill), "/PID", str(process.pid), "/T", "/F"],
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            timeout=10, check=False,
+        )
+        if result.returncode != 0:
+            raise OSError(f"taskkill exited {result.returncode}")
+        method = "windows_process_tree"
+    else:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        method = "posix_process_group"
+    process.wait(timeout=5)
+    return method
+
+
+def output_pattern_results(check: dict[str, Any], stdout: Any, stderr: Any) -> list[dict[str, Any]]:
+    patterns = [(field, check[field]) for field in PATTERN_FIELDS if field in check]
+    if not patterns:
+        return []
+    stdout.seek(0)
+    stderr.seek(0)
+    out = stdout.read(PATTERN_OUTPUT_LIMIT + 1)
+    err = stderr.read(max(0, PATTERN_OUTPUT_LIMIT + 1 - len(out)))
+    if len(out) + len(err) > PATTERN_OUTPUT_LIMIT:
+        return [{"field": field, "pattern": pattern, "status": "unknown",
+                 "reason": "combined output exceeds pattern scan limit"} for field, pattern in patterns]
+    output = out.decode("utf-8", errors="replace") + "\n" + err.decode("utf-8", errors="replace")
+    return [
+        {"field": field, "pattern": pattern,
+         "status": "pass" if bool(re.search(pattern, output)) == (field == "must_match") else "fail"}
+        for field, pattern in patterns
+    ]
+
+
 def run_check(root: Path, check: dict[str, Any], include_output: bool) -> dict[str, Any]:
     result = {
         "id": check["id"], "requirements": check["requirements"], "argv": check["argv"],
@@ -114,20 +174,42 @@ def run_check(root: Path, check: dict[str, Any], include_output: bool) -> dict[s
     started = time.monotonic()
     with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
         try:
-            process = subprocess.run(
+            isolation = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
+            process = subprocess.Popen(
                 check["argv"], cwd=root, stdin=subprocess.DEVNULL,
-                stdout=stdout, stderr=stderr, shell=False,
-                timeout=check.get("timeout_seconds", DEFAULT_TIMEOUT),
-                check=False,
+                stdout=stdout, stderr=stderr, shell=False, **isolation,
             )
-            result["exit_code"] = process.returncode
-            result["status"] = "pass" if process.returncode == 0 else "fail"
-        except subprocess.TimeoutExpired:
-            result["reason"] = "timeout"
+            try:
+                result["exit_code"] = process.wait(timeout=check.get("timeout_seconds", DEFAULT_TIMEOUT))
+                result["status"] = "pass" if result["exit_code"] == 0 else "fail"
+            except subprocess.TimeoutExpired:
+                result["reason"] = "timeout"
+                try:
+                    result["cleanup"] = terminate_timed_out_check(process)
+                except (OSError, subprocess.SubprocessError) as exc:
+                    result["cleanup"] = "failed"
+                    result["reason"] = f"timeout; process-tree cleanup failed: {exc}"
+                    try:
+                        process.kill()
+                        process.wait(timeout=5)
+                    except (OSError, subprocess.SubprocessError):
+                        pass
         except OSError as exc:
             result["reason"] = f"could not execute: {exc}"
-        result["stdout"] = inspect_output(stdout, include_output)
-        result["stderr"] = inspect_output(stderr, include_output)
+        patterns = output_pattern_results(check, stdout, stderr) if result["exit_code"] is not None else []
+        if patterns:
+            result["output_patterns"] = patterns
+            if result["status"] == "pass":
+                statuses = {item["status"] for item in patterns}
+                if "fail" in statuses:
+                    result["status"] = "fail"
+                    result["reason"] = "output pattern requirement failed"
+                elif "unknown" in statuses:
+                    result["status"] = "unknown"
+                    result["reason"] = "output pattern requirement inconclusive"
+        if result.get("cleanup") != "failed":
+            result["stdout"] = inspect_output(stdout, include_output)
+            result["stderr"] = inspect_output(stderr, include_output)
     result["duration_seconds"] = round(time.monotonic() - started, 3)
     return result
 
@@ -136,22 +218,77 @@ def plan_digest(plan: dict[str, Any]) -> str:
     return hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
 
 
-def verify(root: Path, plan: dict[str, Any], include_output: bool = False) -> dict[str, Any]:
-    before = fingerprint(root, plan["inputs"])
+def read_baseline(path: Path, plan: dict[str, Any]) -> dict[str, str]:
+    receipt = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    if not isinstance(receipt, dict) or receipt.get("schema_version") != 1:
+        raise ValueError("invalid baseline receipt")
+    if receipt.get("plan_sha256") != plan_digest(plan):
+        raise ValueError("acceptance plan changed from baseline receipt")
+    hashes = receipt.get("input_sha256")
+    if not isinstance(hashes, dict):
+        raise ValueError("baseline receipt has no input hashes")
+    locked = plan.get("locked_inputs", [])
+    for name in locked:
+        digest = hashes.get(name)
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError(f"baseline receipt missing valid locked input hash: {name}")
+    return {name: hashes[name] for name in locked}
+
+
+def locked_input_changes(root: Path, baseline: dict[str, str], current: dict[str, str] | None = None) -> list[dict[str, Any]]:
+    changes = []
+    for name, original in baseline.items():
+        try:
+            digest = current[name] if current is not None else fingerprint(root, [name])[name]
+        except (OSError, ValueError, RuntimeError):
+            digest = None
+        if digest != original:
+            changes.append({"path": name, "baseline_sha256": original, "current_sha256": digest})
+    return changes
+
+
+def rejected_locked_inputs(plan: dict[str, Any], changes: list[dict[str, Any]]) -> dict[str, Any]:
+    return {
+        "schema_version": 1, "status": "unknown", "plan_sha256": plan_digest(plan),
+        "reason": "locked inputs changed or became unreadable since baseline",
+        "locked_input_changes": changes, "checks": [],
+    }
+
+
+def verify(root: Path, plan: dict[str, Any], include_output: bool = False,
+           baseline: dict[str, str] | None = None) -> dict[str, Any]:
+    baseline = baseline or {}
+    try:
+        before = fingerprint(root, plan["inputs"])
+    except (OSError, ValueError, RuntimeError):
+        changes = locked_input_changes(root, baseline)
+        if changes:
+            return rejected_locked_inputs(plan, changes)
+        raise
+    changes = locked_input_changes(root, baseline, before)
+    if changes:
+        return rejected_locked_inputs(plan, changes)
+    locked_at_start = {name: before[name] for name in plan.get("locked_inputs", [])}
     results = []
     integrity = "unchanged"
+    cleanup_failed = False
     for check in plan["checks"]:
-        if integrity != "unchanged":
+        if integrity != "unchanged" or cleanup_failed:
             results.append({"id": check["id"], "requirements": check["requirements"],
                             "argv": check["argv"], "status": "unknown", "exit_code": None,
-                            "reason": "declared inputs changed during verification"})
+                            "reason": "prior process cleanup failed" if cleanup_failed else "declared inputs changed during verification"})
             continue
-        results.append(run_check(root, check, include_output))
+        result = run_check(root, check, include_output)
+        results.append(result)
+        cleanup_failed = result.get("cleanup") == "failed"
         try:
-            if fingerprint(root, plan["inputs"]) != before:
+            current = fingerprint(root, plan["inputs"])
+            if current != before:
                 integrity = "changed"
-        except (OSError, ValueError):
+                changes = locked_input_changes(root, locked_at_start, current)
+        except (OSError, ValueError, RuntimeError):
             integrity = "unreadable"
+            changes = locked_input_changes(root, locked_at_start)
 
     requirements = {}
     for key, description in plan["requirements"].items():
@@ -171,7 +308,9 @@ def verify(root: Path, plan: dict[str, Any], include_output: bool = False) -> di
     return {
         "schema_version": 1,
         "status": status,
-        "scope": "declared command exit results only; semantic adequacy requires review",
+        "scope": "declared command exit results and optional output patterns; semantic adequacy requires review",
+        "locked_inputs": plan.get("locked_inputs", []),
+        "locked_input_changes": changes,
         "plan_sha256": plan_digest(plan),
         "input_sha256": before,
         "input_integrity": integrity,
@@ -184,6 +323,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run approved acceptance checks and collect command evidence.")
     parser.add_argument("--root", type=Path, required=True, help="authorized working directory")
     parser.add_argument("--plan", type=Path, required=True, help="reviewed JSON acceptance plan")
+    parser.add_argument("--baseline-receipt", type=Path, help="original receipt; reject changed locked inputs and plan")
     parser.add_argument("--expect-plan-sha256", help="reject a modified acceptance plan before executing any commands")
     parser.add_argument("--include-output", action="store_true", help="include local output tails (may contain sensitive data)")
     args = parser.parse_args()
@@ -194,7 +334,10 @@ def main() -> int:
         plan = read_plan(args.plan)
         if args.expect_plan_sha256 is not None and plan_digest(plan) != args.expect_plan_sha256:
             raise ValueError("acceptance plan changed; restore the original plan before repair verification")
-        receipt = verify(root, plan, args.include_output)
+        if args.expect_plan_sha256 and plan.get("locked_inputs") and args.baseline_receipt is None:
+            raise ValueError("repair verification of locked inputs requires --baseline-receipt")
+        baseline = read_baseline(args.baseline_receipt, plan) if args.baseline_receipt else None
+        receipt = verify(root, plan, args.include_output, baseline)
     except (OSError, ValueError, RuntimeError) as exc:
         print(json.dumps({"schema_version": 1, "status": "unknown", "reason": str(exc)}, indent=2))
         return 2

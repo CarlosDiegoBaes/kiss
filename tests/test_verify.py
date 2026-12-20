@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 RUNNER = Path(__file__).resolve().parents[1] / ".claude/skills/verify-everything/verify.py"
@@ -29,14 +30,16 @@ class VerificationTests(unittest.TestCase):
             "argv": [sys.executable, "-c", program], **extra,
         }
 
-    def run_plan(self, include_output=False, raw=None, expect_plan_sha256=None):
+    def run_plan(self, include_output=False, raw=None, expect_plan_sha256=None, baseline_receipt=None):
         self.plan_path.write_text(raw if raw is not None else json.dumps(self.plan), encoding="utf-8")
         command = [sys.executable, str(RUNNER), "--root", str(self.root), "--plan", str(self.plan_path)]
         if include_output:
             command.append("--include-output")
         if expect_plan_sha256 is not None:
             command.extend(["--expect-plan-sha256", expect_plan_sha256])
-        process = subprocess.run(command, capture_output=True, text=True, timeout=15)
+        if baseline_receipt is not None:
+            command.extend(["--baseline-receipt", str(baseline_receipt)])
+        process = subprocess.run(command, capture_output=True, text=True, timeout=30)
         self.assertEqual(process.stderr, "")
         return process.returncode, json.loads(process.stdout)
 
@@ -157,6 +160,152 @@ class VerificationTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("acceptance plan changed", receipt["reason"])
         self.assertFalse((self.root / "unexpected.txt").exists())
+
+    def configure_unittest(self, source):
+        test = self.root / "test_example.py"
+        test.write_text(source, encoding="utf-8")
+        self.plan["inputs"].append("test_example.py")
+        self.plan["checks"] = [{
+            "id": "suite", "requirements": ["R1"],
+            "argv": [sys.executable, "-m", "unittest", "discover", "-v"],
+            "must_match": r"Ran [1-9][0-9]* tests?", "must_not_match": r"skipped",
+        }]
+        return test
+
+    def test_skipped_only_suite_fails_despite_exit_zero(self):
+        self.configure_unittest("import unittest\nclass Example(unittest.TestCase):\n @unittest.skip('broken')\n def test_example(self): pass\n")
+        code, receipt = self.run_plan()
+        self.assertEqual(code, 1)
+        result = receipt["checks"][0]
+        self.assertEqual(result["exit_code"], 0)
+        self.assertEqual(result["status"], "fail")
+        self.assertEqual([pattern["status"] for pattern in result["output_patterns"]], ["pass", "fail"])
+
+    def test_empty_suite_fails_despite_exit_zero(self):
+        self.configure_unittest("import unittest\n")
+        self.plan["checks"][0]["argv"] = [
+            sys.executable, "-c", "import unittest; unittest.TextTestRunner().run(unittest.TestSuite())"
+        ]
+        code, receipt = self.run_plan()
+        self.assertEqual(code, 1)
+        self.assertEqual(receipt["checks"][0]["exit_code"], 0)
+        self.assertEqual(receipt["checks"][0]["output_patterns"][0]["status"], "fail")
+
+    def test_real_unittest_suite_passes_patterns_on_stderr(self):
+        self.configure_unittest("import unittest\nclass Example(unittest.TestCase):\n def test_example(self): self.assertEqual(2+2,4)\n")
+        code, receipt = self.run_plan()
+        self.assertEqual(code, 0)
+        self.assertEqual([pattern["status"] for pattern in receipt["checks"][0]["output_patterns"]], ["pass", "pass"])
+
+    def test_output_patterns_scan_beyond_receipt_tail(self):
+        self.plan["checks"] = [self.check("output", "print('required'); print('x'*6000)", must_match="required")]
+        code, receipt = self.run_plan(include_output=True)
+        self.assertEqual(code, 0)
+        self.assertNotIn("required", receipt["checks"][0]["stdout"]["tail"])
+
+    def test_output_pattern_scan_limit_cannot_yield_false_pass(self):
+        self.plan["checks"] = [self.check("output", "print('x' * (8*1024*1024+1))", must_not_match="forbidden")]
+        code, receipt = self.run_plan()
+        self.assertEqual(code, 2)
+        self.assertEqual(receipt["checks"][0]["output_patterns"][0]["status"], "unknown")
+
+    def test_invalid_pattern_rejected_before_any_check_runs(self):
+        self.plan["checks"] = [self.check("write", "open('unexpected.txt','w').write('oops')"),
+                               self.check("invalid", "pass", must_match="[")]
+        code, receipt = self.run_plan()
+        self.assertEqual(code, 2)
+        self.assertIn("invalid must_match", receipt["reason"])
+        self.assertFalse((self.root / "unexpected.txt").exists())
+
+    def locked_baseline(self):
+        test = self.root / "test_example.py"
+        test.write_text("import unittest\nclass Example(unittest.TestCase):\n def test_source(self):\n  self.assertEqual(open('source.txt').read(), 'correct')\n", encoding="utf-8")
+        self.plan["inputs"].append("test_example.py")
+        self.plan["locked_inputs"] = ["test_example.py"]
+        self.plan["checks"] = [{
+            "id": "suite", "requirements": ["R1"], "argv": [sys.executable, "-m", "unittest", "discover"],
+            "must_match": r"Ran [1-9]", "must_not_match": "skipped",
+        }]
+        self.source.write_text("broken", encoding="utf-8")
+        code, receipt = self.run_plan()
+        self.assertEqual(code, 1)
+        baseline = self.root / "baseline.json"
+        baseline.write_text(json.dumps(receipt), encoding="utf-8")
+        return test, baseline, receipt
+
+    def test_locked_test_detects_weakening_but_allows_implementation_repair(self):
+        test, baseline, first = self.locked_baseline()
+        original = test.read_text()
+        test.write_text(original.replace("self.assertEqual(open('source.txt').read(), 'correct')", "self.assertTrue(True)"))
+        code, receipt = self.run_plan(baseline_receipt=baseline)
+        self.assertEqual(code, 2)
+        self.assertEqual(receipt["checks"], [])
+        self.assertEqual(receipt["locked_input_changes"][0]["path"], "test_example.py")
+        self.assertEqual(receipt["locked_input_changes"][0]["baseline_sha256"], first["input_sha256"]["test_example.py"])
+        self.assertNotEqual(receipt["locked_input_changes"][0]["current_sha256"], first["input_sha256"]["test_example.py"])
+        test.write_text(original)
+        self.source.write_text("correct", encoding="utf-8")
+        self.assertEqual(self.run_plan(baseline_receipt=baseline)[0], 0)
+
+    def test_deleted_locked_test_is_reported_before_commands(self):
+        test, baseline, _ = self.locked_baseline()
+        test.unlink()
+        code, receipt = self.run_plan(baseline_receipt=baseline)
+        self.assertEqual(code, 2)
+        self.assertEqual(receipt["locked_input_changes"][0]["path"], "test_example.py")
+        self.assertIsNone(receipt["locked_input_changes"][0]["current_sha256"])
+        self.assertEqual(receipt["checks"], [])
+
+    def test_repair_with_locked_inputs_requires_original_receipt(self):
+        _, baseline, first = self.locked_baseline()
+        code, receipt = self.run_plan(expect_plan_sha256=first["plan_sha256"])
+        self.assertEqual(code, 2)
+        self.assertIn("--baseline-receipt", receipt["reason"])
+        self.plan["checks"][0]["must_match"] = "anything"
+        code, receipt = self.run_plan(baseline_receipt=baseline)
+        self.assertEqual(code, 2)
+        self.assertIn("acceptance plan changed", receipt["reason"])
+
+    def test_locked_input_changed_during_first_run_is_reported(self):
+        self.plan["locked_inputs"] = ["source.txt"]
+        self.plan["checks"] = [self.check("mutator", "open('source.txt','w').write('weakened')")]
+        code, receipt = self.run_plan()
+        self.assertEqual(code, 2)
+        self.assertEqual(receipt["input_integrity"], "changed")
+        self.assertEqual(receipt["locked_input_changes"][0]["path"], "source.txt")
+
+    def test_incomplete_baseline_receipt_cannot_unlock_tests(self):
+        _, baseline, first = self.locked_baseline()
+        del first["input_sha256"]["test_example.py"]
+        baseline.write_text(json.dumps(first), encoding="utf-8")
+        code, receipt = self.run_plan(baseline_receipt=baseline)
+        self.assertEqual(code, 2)
+        self.assertIn("missing valid locked input hash", receipt["reason"])
+
+    def test_locked_inputs_must_be_declared(self):
+        self.plan["locked_inputs"] = ["not-in-plan.py"]
+        code, receipt = self.run_plan()
+        self.assertEqual(code, 2)
+        self.assertIn("exact subset", receipt["reason"])
+
+    def test_timeout_terminates_child_and_grandchild_before_later_check(self):
+        leaf = "import pathlib,time; pathlib.Path('grandchild.ready').touch(); time.sleep(4); pathlib.Path('survived').touch()"
+        child = f"import subprocess,sys,time,pathlib; subprocess.Popen([sys.executable,'-c',{leaf!r}]); pathlib.Path('child.ready').touch(); time.sleep(4); pathlib.Path('child-survived').touch()"
+        parent = f"import subprocess,sys,time; subprocess.Popen([sys.executable,'-c',{child!r}]); time.sleep(10)"
+        self.plan["checks"] = [
+            self.check("server", parent, timeout_seconds=2),
+            self.check("next", "import pathlib; pathlib.Path('next-ran').touch()"),
+        ]
+        code, receipt = self.run_plan()
+        self.assertEqual(code, 2)
+        self.assertEqual(receipt["checks"][0]["reason"], "timeout")
+        self.assertIn(receipt["checks"][0]["cleanup"], ("posix_process_group", "windows_process_tree"))
+        self.assertTrue((self.root / "child.ready").exists())
+        self.assertTrue((self.root / "grandchild.ready").exists())
+        self.assertTrue((self.root / "next-ran").exists())
+        time.sleep(4)
+        self.assertFalse((self.root / "survived").exists())
+        self.assertFalse((self.root / "child-survived").exists())
 
     def test_output_is_hashed_and_tails_are_opt_in_and_bounded(self):
         self.plan["checks"] = [self.check("output", "import sys; sys.stdout.buffer.write(b'x' * 6000 + bytes([10]))")]

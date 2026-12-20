@@ -1,31 +1,25 @@
 ---
 name: verify-everything
-description: "Verify and repair substantial work until the original acceptance contract passes or a genuine blocker remains."
+description: "Verify and repair substantial work against its original acceptance contract."
 ---
-
 # verify-everything
 
 ## Prerequisites
-Original acceptance IDs, candidate diff, baseline results, applicable test commands and authorized runtime. Identify essential requirements; keep the original acceptance commands and evidence available across repairs.
+Acceptance IDs, baseline, candidate diff, approved checks and [orchestration budget](../../../orchestration/README.md).
 
 ## Procedure
-1. Reuse the acceptance contract. For each requirement, specify observable behavior, an adequate success oracle and negative/boundary cases. Locate the actual entry point and inspect assertions; a green build alone is not a behavior test.
-2. Inspect the task-owned diff for unfinished behavior, invented assumptions, prose comments/docstrings, duplicate or dead logic, gratuitous fallbacks, type escapes, suppressed diagnostics, skipped/empty tests and misleading mocks. Use `evidence-checker` for consequential evidence gaps; retain real boundary checks and required directives. Do this at meaningful integration checkpoints, not only after all edits.
-3. Run approved checks against the final integrated candidate. Exercise real boundaries and persisted state; distinguish local, mocked, integration, manual, and live evidence. Include type, lint, compatibility, security, accessibility or recovery checks as applicable. For repeatable command evidence, use the optional local runner described in RUNNER.md.
-4. Use test-the-test only for important assertions with uncertain adequacy; prove the targeted fault is detected and restore it. Review changed tests for weakened expectations rather than trusting a larger test count.
-5. For consequential work, obtain an independent `quality-judge` verdict on the actual final candidate and criteria. Use blind-review where context can be separated. If independent review is unavailable, report it as a gap, not a pass.
-6. For each failure, unknown or concrete task-introduced slop finding, reproduce the smallest case and trace actual code/state to the cause; use `root-cause-investigator` if needed. Repair the cause, not the appearance of failure, with direct edits or `implementation-agent`. Replace unnecessary prose with clear executable structure, meaningful names and tests. Run the original failing check, affected regressions and applicable review again. Keep the original acceptance IDs and commands immutable across repair attempts; if a test oracle was demonstrably incorrect, record why and prove the corrected oracle detects the intended fault. Reuse only evidence still valid for the final candidate.
-7. Within the shared three-round repair budget, take a different evidence-driven approach on a repeated failure. Do not hand a fixable local problem back to the human or explain it away in code comments. Stop only at verified acceptance, genuine missing permission/prerequisite, or exhausted budget; mark unresolved work fail/unknown.
-8. Call the result complete only if every essential requirement has adequate evidence and blocking findings are resolved. Commit, push, deployment and live verification are separate claims requiring authorization and observed results.
+1. Review the task-owned diff against [code standards](../../../CLAUDE.md#code-standards) and original criteria at meaningful checkpoints. Use `evidence-checker` for consequential evidence gaps.
+2. Run actual entry points, relevant type/lint checks, boundaries, adverse cases and persisted behavior. Distinguish mock, integration, manual and live evidence; inspect assertions and test counts. Use [the runner](RUNNER.md) for executable receipts, output patterns and locked acceptance tests where appropriate.
+3. Challenge weak critical assertions with test-the-test; never weaken tests, skip checks or substitute unconditional success.
+4. Obtain independent `quality-judge` review for consequential work. Reuse valid evidence; disclose unavailable review.
+5. For each blocking finding, reproduce it, trace the cause (use `root-cause-investigator` if useful), repair directly or with `implementation-agent`, and rerun original checks plus affected regressions/review. Try a distinct hypothesis on repetition. Preserve the original plan/locked tests; only correct a proven faulty oracle with traceable evidence. Apply the shared repair budget.
+6. Reverify the final integrated candidate after material changes. Do not confuse a successful process with proven behavior.
 
 ## Prevent the default mistake
-Do not silently reduce requirements, substitute mocks for integration, weaken tests, count skipped tests as success, or equate command exit zero with behavioral correctness. A receipt is only as good as its checks and declared candidate inputs. Never confuse comments, apologetic explanations, TODOs, disabled checks, or passing placeholder tests with implementation.
+A failure stays failed and an unknown stays unknown until evidence changes.
 
 ## Proof
-Acceptance ID, expected versus observed behavior, executed command and exit status, actual output or reproduction, and relevant final file/line evidence. Record unrun or inconclusive checks as unknown; never fabricate artifacts.
+Per requirement: expected/observed behavior, command/exit or artifact, coverage, pass/fail/unknown.
 
 ## Stop and report
-Stop at verified acceptance, genuine blocker or budget limit. Record the reproduced failure, causal check, repair and rerun for each blocking finding. State complete/partial/blocked, evidence and unresolved findings once; do not claim slop-free or correct beyond verified coverage.
-
-## Human-readable verification
-Trace criteria to plain-English test names and meaningful assertions. Check domain naming, explicit contracts, understandable control flow and failure states. Flag unjustified any, unsafe casts, suppressed diagnostics and needless OOP or abstraction. Require self-explanatory code without newly authored explanatory comments or narrative docstrings. Necessary legal/tool directives and existing human comments are not slop. Readability is not proof of correctness.
+Complete only when all essential requirements and blocking findings are resolved. Otherwise report partial/blocked, actual missing evidence and decisions. Distinguish local verification, commit, push, deployment and live checks; each requires observed evidence and authorization.

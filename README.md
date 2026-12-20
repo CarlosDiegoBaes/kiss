@@ -28,7 +28,7 @@ cd kiss
 claude
 ```
 
-Try `/kiss` followed by your task. For an existing project, review and copy the desired .claude/ files and merge CLAUDE.md rather than overwriting your configuration. Restart Claude Code if needed to discover new agents.
+Try `/kiss` followed by your task. For an existing project, review and copy the desired .claude/ files, BELIEFS.md and orchestration/README.md, and merge CLAUDE.md rather than overwriting your configuration. Restart Claude Code if needed to discover new agents.
 
 ## what's inside
 
@@ -41,7 +41,7 @@ This is an experimental, instruction-driven configuration with an optional deter
 
 ## anti-shortcut engineering
 
-KISS includes targeted workflows for root-cause fixes, runtime verification, test challenges, impact tracing and enforceable lessons. Inspired by the engineering-discipline ideas in [pstack](https://github.com/cursor/plugins/tree/main/pstack); these are independently written KISS instructions, not a bundled copy. Verification is a bounded repair loop: reproduce failures, fix causes, remove task-introduced slop and rerun the original acceptance checks. Write self-explanatory code with no new explanatory comments or narrative docstrings; preserve existing human-authored comments and mandatory directives. The optional [verification runner](.claude/skills/verify-everything/RUNNER.md) records real command exit results and declared input hashes, rejecting failed, missing or inconclusive command evidence. It is not a sandbox, semantic correctness oracle or automatic deployment gate. Runtime enforcement of Claude Code behavior is not guaranteed.
+KISS includes targeted workflows for root-cause fixes, runtime verification, test challenges, impact tracing and enforceable lessons. Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack); these are independently written KISS instructions, not a bundled copy. See [code standards](CLAUDE.md#code-standards), [the completion gate](.claude/skills/verify-everything/SKILL.md) and the optional [verification runner](.claude/skills/verify-everything/RUNNER.md). The runner records executable evidence, not semantic correctness or automatic deployment. Runtime enforcement of Claude Code behavior is not guaranteed.
 
 ## contributing
 

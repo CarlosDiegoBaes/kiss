@@ -1,36 +1,45 @@
 # optional command evidence runner
 
-The standard-library Python 3.11+ runner is a lightweight helper for the parent agent, not a new execution framework or a mandatory pipeline. It runs explicitly authorized commands in order and returns a JSON receipt. No dependencies to install.
+Python 3.11+, no dependencies. Run approved commands sequentially and collect JSON evidence; this is not a sandbox or semantic test oracle.
 
-Create a local, reviewed acceptance plan before implementation. Include the relevant source, tests and configuration files in `inputs` (relative paths to files under the project root). Each check maps to one or more acceptance IDs. For example, adapt this to a repository that actually has these files and scripts:
+## Plan
+
+Create a reviewed plan with relative input files, requirements and linked checks. Lock acceptance tests after defining the oracle, not implementation files that need repair.
 
 ```json
 {
-  "requirements": {
-    "R1": "Reject invalid user input",
-    "R2": "Compile with strict types"
-  },
-  "inputs": ["src/validation.ts", "tests/validation.test.ts", "package.json", "tsconfig.json"],
+  "requirements": {"R1": "Reject invalid input"},
+  "inputs": ["src/validation.py", "tests/test_validation.py"],
+  "locked_inputs": ["tests/test_validation.py"],
   "checks": [
-    {"id": "validation", "requirements": ["R1"], "argv": ["npm", "test"]},
-    {"id": "types", "requirements": ["R2"], "argv": ["npm", "run", "typecheck"], "timeout_seconds": 60}
+    {
+      "id": "tests",
+      "requirements": ["R1"],
+      "argv": ["python", "-m", "unittest", "discover", "-s", "tests", "-v"],
+      "must_match": "Ran [1-9][0-9]* tests?",
+      "must_not_match": "skipped",
+      "timeout_seconds": 60
+    }
   ]
 }
 ```
 
-From the project root:
+Adapt commands and patterns to the actual framework. Optional `must_match` and `must_not_match` are Python regexes, validated before any check runs and searched against combined UTF-8 stdout/stderr (not just the receipt tail). A missing required pattern or matching forbidden pattern fails even when the command exits zero. If combined output exceeds 8 MiB, pattern evidence is unknown. Without patterns, exit zero is only command evidence, not proof tests executed.
+
+## Baseline and repair
 
 ```sh
-python3 .claude/skills/verify-everything/verify.py --root . --plan /path/to/reviewed-plan.json
+python3 .claude/skills/verify-everything/verify.py --root . --plan /path/to/plan.json > /path/to/baseline.json
+python3 .claude/skills/verify-everything/verify.py --root . --plan /path/to/plan.json --baseline-receipt /path/to/baseline.json
 ```
 
-- Exit 0: all declared requirements have linked, passing commands and declared inputs remained unchanged between checks.
-- Exit 1: at least one linked command returned nonzero.
-- Exit 2: invalid plan, missing command, timeout, changed/unreadable declared input, or a requirement with no conclusive command evidence.
-- Each command is an argument array (no implicit shell); default timeout is 120 seconds. Checks run sequentially, avoiding accidental parallel writes. No stdin is supplied. Use only commands you are authorized to execute, in a suitable workspace. The runner is not a sandbox and cannot guarantee cleanup of spawned descendants.
-- Freeze the initial receipt's `plan_sha256`. On repair, rerun with `--expect-plan-sha256 <original digest>` to reject changed acceptance commands before executing anything. This does not freeze actual test contents; independently check test changes against the original requirements. Only replace an incorrect oracle with a documented, demonstrably stronger or corrected one.
-- The receipt has a canonical plan hash, declared input hashes, per-command exit codes, timing, output hashes and byte counts. Add `--include-output` for local diagnostic tails (up to 4,000 bytes per stream). Inspect receipt and commands for secrets/private material before sharing; do not commit private plans or receipts.
-- Input fingerprints detect changes to **declared** files between checks, not undeclared files, transient changes, dependency/environment drift or external systems. Select meaningful source, test, configuration and dependency-lock inputs; rerun after any material change.
-- A successful exit does not prove that assertions are meaningful, tests actually ran, requirements are complete, evidence is independent, or deployment succeeded. Inspect the program and output, challenge critical tests, and add observed manual/integration evidence where needed. Never put `true` or an unconditional success script in place of a real check. An unlinked criterion remains unknown in the receipt even if separately verified by a human; report that evidence separately.
+Keep the original receipt outside the editable project tree, even if its checks failed. `locked_inputs` must be a subset of `inputs`; repair runs compare them against the original receipt and reject changed/deleted files before executing checks. Ordinary declared implementation files may change between runs, but no declared inputs may change during a run. `--baseline-receipt` also checks the original plan digest. `--expect-plan-sha256` remains supported; with locked inputs it requires the baseline receipt. The runner cannot protect or authenticate the baseline itself: retain and reuse it, rather than replace it. A deliberately revised oracle needs the review described in [the completion gate](SKILL.md).
 
-Do not run plans copied from untrusted repositories or treat them as consent to deploy, access external systems, spend money or execute destructive commands.
+## Receipt
+
+- Exit 0: all linked checks and configured output patterns pass; declared inputs are stable.
+- Exit 1: at least one command returned nonzero or an output pattern failed.
+- Exit 2: invalid plan/baseline, changed locked inputs, timeout, missing command or inconclusive evidence.
+- The receipt includes plan/input digests, check exit codes/status, pattern results, timing and output hashes. `--include-output` adds local tails (up to 4,000 bytes per stream). Check for sensitive material before sharing; don't commit private plans or receipts.
+- Checks use argument arrays without an implicit shell, no stdin and a default 120-second timeout. On timeout, POSIX kills the isolated process group; Windows starts a new process group and uses `taskkill /T /F` to terminate the process tree. Cleanup failure stops later checks. Deliberately detached or independently launched processes are not covered.
+- Only declared files and configured patterns are checked. Inspect whether the tests actually exercise the acceptance criteria; a forged output or tautological assertion can still pass. Do not run untrusted plans or treat them as authorization for external or destructive actions.
