@@ -53,4 +53,15 @@ MIT licensed.
 
 ## check it
 
-Run `python3 scripts/check.py` and `python3 -m unittest discover -s tests` from the repository root. CI runs both on pushes and pull requests. These checks validate configuration, the local verification runner, and the absence of comments/narrative docstrings in KISS-owned Python source using language-aware parsing. They do not verify all slop or model behavior in arbitrary projects. See [evaluations](evaluations/README.md) for the runtime comparison protocol.
+Use Python 3.12 and run these from the repository root:
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m ruff check scripts tests .claude/skills
+python -m ruff format --check scripts tests .claude/skills
+python -m mypy
+python scripts/check.py
+python -m unittest discover -s tests
+```
+
+CI runs these checks on Linux and Windows. Ruff and strict mypy check KISS-owned Python; the historical experiment fixtures and evidence are intentionally left unchanged. The optional verification runner itself uses only the Python standard library. These checks validate the configuration and runner, including the existing comment/docstring policy, but do not verify all slop or model behavior in arbitrary projects. See [evaluations](evaluations/README.md) for the runtime comparison protocol.

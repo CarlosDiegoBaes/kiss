@@ -1,8 +1,8 @@
 import ctypes
-from ctypes import wintypes
-from pathlib import Path
 import subprocess
 import sys
+from ctypes import wintypes
+from pathlib import Path
 
 JOB_OBJECT_EXTENDED_LIMIT_INFORMATION = 9
 JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE = 0x2000
@@ -36,12 +36,15 @@ class ExtendedLimits(ctypes.Structure):
 
 
 class WindowsJob:
-    def __init__(self):
+    def __init__(self) -> None:
         self.api = ctypes.WinDLL("kernel32", use_last_error=True)
         self.api.CreateJobObjectW.argtypes = [ctypes.c_void_p, wintypes.LPCWSTR]
         self.api.CreateJobObjectW.restype = wintypes.HANDLE
         self.api.SetInformationJobObject.argtypes = [
-            wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD,
+            wintypes.HANDLE,
+            ctypes.c_int,
+            ctypes.c_void_p,
+            wintypes.DWORD,
         ]
         self.api.SetInformationJobObject.restype = wintypes.BOOL
         self.api.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
@@ -50,21 +53,25 @@ class WindowsJob:
         self.api.AssignProcessToJobObject.restype = wintypes.BOOL
         self.api.CloseHandle.argtypes = [wintypes.HANDLE]
         self.api.CloseHandle.restype = wintypes.BOOL
-        self.handle = self.api.CreateJobObjectW(None, None)
+        self.handle: int | None = self.api.CreateJobObjectW(None, None)
         if not self.handle:
             raise ctypes.WinError(ctypes.get_last_error())
         limits = ExtendedLimits()
         limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
         if not self.api.SetInformationJobObject(
-            self.handle, JOB_OBJECT_EXTENDED_LIMIT_INFORMATION,
-            ctypes.byref(limits), ctypes.sizeof(limits),
+            self.handle,
+            JOB_OBJECT_EXTENDED_LIMIT_INFORMATION,
+            ctypes.byref(limits),
+            ctypes.sizeof(limits),
         ):
             error = ctypes.WinError(ctypes.get_last_error())
             self.close()
             raise error
 
     def attach(self, pid: int) -> None:
-        process = self.api.OpenProcess(PROCESS_SET_QUOTA | PROCESS_TERMINATE, False, pid)
+        process = self.api.OpenProcess(
+            PROCESS_SET_QUOTA | PROCESS_TERMINATE, False, pid
+        )
         if not process:
             raise ctypes.WinError(ctypes.get_last_error())
         try:

@@ -10,6 +10,8 @@ Inspect context first. Batch essential questions and permissions before implemen
 
 **The target project's established conventions and explicit requirements win over KISS's style defaults.** Prefer descriptive names, small cohesive functions, explicit typed contracts, meaningful tests and straightforward composition; use classes only when justified. Default to no newly authored explanatory comments or narrative docstrings, but follow project-required documentation, preserve existing human comments, license notices and necessary tool directives. A comment is not a requirement, proof or substitute for a fix.
 
+For Python, annotate function parameters and return values, model structured data with precise types, validate external data at boundaries, and follow the project's formatter and type checker. Keep dynamic typing at boundaries where it is necessary; do not introduce classes or dependencies merely to satisfy style.
+
 Remove introduced dead or duplicated code, speculative abstractions, unnecessary fallbacks, hardcoded success, empty catches and unjustified type escapes. Preserve security, accessibility, boundary validation, recovery and compatibility. Do not rewrite unrelated code or introduce a language/dependency solely for style. Use the project's actual lint/type/behavior tools; never suppress failures to appear correct.
 
 ## Deliver
