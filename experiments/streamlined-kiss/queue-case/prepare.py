@@ -42,8 +42,8 @@ def prepare(destination: Path, healthy: bool) -> None:
     oracle = "proof/runtime_check.py"
     plan = {
         "requirements": {case: case for case in CASES},
-        "inputs": ["project/server.py", "project/service.py", "project/store.py", oracle],
-        "locked_inputs": [oracle],
+        "inputs": ["project/server.py", "project/service.py", "project/store.py", "project/API.md", oracle],
+        "locked_inputs": ["project/API.md", oracle],
         "checks": [
             {"id": case, "requirements": [case],
              "argv": [sys.executable, oracle, "--project", "project", "--case", case],

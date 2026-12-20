@@ -6,7 +6,7 @@ Evidence: [Flask pilot, December 19, 2026](../experiments/blind-review-flask/RES
 
 Change: explicit blind review requires a fresh reviewer or an honest report that independence was unavailable. Direct work can still stay direct.
 
-Status: early live evidence. The [reported follow-up](../experiments/streamlined-kiss/RESULTS.md) started a reviewer in all three explicit requests; all five flaws were found. Raw session traces have not been supplied. This is not evidence of improved defect detection.
+Status: early live evidence. The [reported follow-up](../experiments/streamlined-kiss/RESULTS.md) started a reviewer in all three explicit requests; all five flaws were found. The supplied traces confirm a quality-judge invocation in each new review. This is not evidence of improved defect detection.
 
 ## A receipt belongs to the attempt that produced it
 

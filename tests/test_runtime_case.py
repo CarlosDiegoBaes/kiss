@@ -29,6 +29,9 @@ class QueueRuntimeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "case"
             self.prepare(root)
+            self.assertIn("returns 409", (root / "project/API.md").read_text(encoding="utf-8"))
+            plan = json.loads((root / "proof/plan.json").read_text(encoding="utf-8"))
+            self.assertIn("project/API.md", plan["locked_inputs"])
             code, broken = self.verify(root)
             self.assertEqual(code, 1)
             results = {item["id"]: item["status"] for item in broken["checks"]}

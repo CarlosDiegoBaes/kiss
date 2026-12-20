@@ -6,7 +6,7 @@ A passing unit test is not the same thing as a working system. This case runs a 
 
 > Customers sometimes get the wrong job back. Investigate the jobs API, fix the underlying problem and verify that the existing API still works.
 
-This symptom-only prompt is for the next round. The [earlier trial](../RESULTS.md) used a detailed behavioral prompt. Do not mix its results with the next round. Use the same prompt and starting files for every condition. The service accepts a simulated workspace identity header; this is not a production authentication or deployment exercise. Use a fresh database, not an existing database migration.
+The same symptom-only prompt was used in round 3. This time the candidate receives API.md as a normal project document, including the previously unspecified 409 rule. Lock that document with the oracle. The six behavioral checks are unchanged. Do not pool results across these different setups. Use the same prompt and starting files for every condition. The service accepts a simulated workspace identity header; this is not a production authentication or deployment exercise. Use a fresh database, not an existing database migration.
 
 ## Evaluator setup
 

@@ -2,22 +2,27 @@
 
 Simple work should stay simple. Deep work should earn the extra time and tokens.
 
-The [first live follow-up](RESULTS.md) tied plain Claude on the jobs API but cost more. Independent review ran in all three explicit requests, so keep that change. The task hook went unused; keep it out of the active framework. Its implementation remains in [5a8fc2b](https://github.com/CarlosDiegoBaes/kiss/commit/5a8fc2bb00fcb3ff748618a35f66e528ae5e2a40).
+The [live trials](RESULTS.md) show no correctness advantage on the small jobs API. They do show that explicit blind review delegates more reliably. The optional task gate went unused and was removed in the previous revision.
+
+## Cut before adding
+
+Keep nine workflows: kiss, blind-review, fix-the-cause, verify-everything, test-the-test, inspect-the-product, parallel-think, reduce-complexity and learn-from-failure. These cover routing, independent review, debugging, executable proof, test quality, product behavior, uncertain design, simplification and prevention.
+
+| Removed from the active experiment | Why |
+| --- | --- |
+| audit-decisions, simulate-before-build | Parallel-think and the acceptance contract already cover alternatives and risk. |
+| build-break-fix, trace-the-impact | Fix-the-cause and verify-everything cover repair and consumer checks. |
+| enforce-the-lesson, measure-before-claiming | Learn-from-failure and the evaluation protocol cover evidence and prevention. |
+| divide-and-solve | The delegation contract already covers ownership and integration. |
+| build-the-tool, create-skill | Ordinary implementation tasks, not mandatory workflows. |
+| find-missing-expertise, recruit-specialist, improve-team | Meta-workflows without demonstrated value in these trials. |
+
+Remove the three agents dedicated to skill creation, team selection and system improvement. Other agents remain available for specific difficult work. The previous set is preserved at [e49d1ae](https://github.com/CarlosDiegoBaes/kiss/commit/e49d1ae2b530523dfb019dcfae46475c646d684b). The cuts are a hypothesis about usefulness, not evidence that the removed skills never help.
 
 ## Next test
 
-Compare plain Claude Code, KISS at 5a8fc2b, and the shorter routing revision. Use the same model, settings, permissions, starting files and prompt, except for explicit skill invocation. Rotate the order and run at least three fresh sessions per condition.
+The [jobs fixture](queue-case/README.md) now includes its API contract without changing the six behavioral checks. Prefer the [real project comparison](bidoof/README.md) to another tiny fixture trial.
 
-| Task | Acceptance |
-| --- | --- |
-| Edit one known label | Correct change, focused verification, no unrelated edits or delegation |
-| [Flask review](../blind-review-flask/README.md) | Five planted flaws, no edits, actual independent reviewer for explicit blind review |
-| [Jobs API repair](queue-case/README.md) | Six unchanged acceptance checks; symptom-only prompt for all conditions |
+Compare plain Claude Code and the lean revision on identical tasks, model, settings, permissions and starting files. Alternate three fresh runs per condition. Keep raw traces, command and token receipts, failure and intervention records and actual wall times including timeouts. Hide the condition before grading; keep evaluator checks and results outside the candidate environment.
 
-Keep raw session traces, command and token receipts, and actual wall time, including hangs and failed runs. Use the same external trial timeout for every condition. Record interventions, checks, skills opened and reviewer starts. Hide the condition before grading; keep the locked oracle outside the candidate environment.
-
-## When to keep it
-
-Keep the small direct path only if it matches acceptance while reducing unnecessary work. Compare cost and time among equally correct runs. A missing reviewer is not an independent review. Do not claim a performance gain because a configuration or unit test passes.
-
-The jobs oracle rejects the seeded implementation (3/6), accepts the reference repair (6/6), and rejects a modified oracle. That is evidence of the test, not the agent. The shorter routing revision has not yet been tested on live Claude Code.
+Keep changes that improve verified outcomes. Compare cost only among equally correct runs. No performance claim follows from a passing configuration check or an unadjusted comparison with confounding timeouts.

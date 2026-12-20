@@ -34,8 +34,8 @@ Try `/kiss` followed by your task. For an existing project, review and copy the 
 
 ## what's inside
 
-- 17 subagents organized around ways of thinking, not departments.
-- 21 skills for adaptive collaboration, verification and learning.
+- 14 subagents organized around ways of thinking, not departments.
+- 9 skills for adaptive collaboration, verification and learning.
 - [beliefs](BELIEFS.md) and [orchestration](orchestration/README.md).
 - [evaluation plan](evaluations/README.md).
 
