@@ -1,0 +1,9 @@
+Plain fixture: app.py only
+KISS fixture: app.py + 45 pinned config files
+All pinned Git blobs match: yes
+Parent CLAUDE.md found: no
+app.py SHA-256: 46e1afcc92b84ac8e5c36b54c26c7a71ea9d3289b194779b1636bf0809be4213
+Claude Code executable: not found
+Claude Code config/auth files present: False
+Anthropic credential/environment variables present: False
+Trials started: 0

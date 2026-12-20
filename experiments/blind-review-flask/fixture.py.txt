@@ -1,0 +1,33 @@
+import sqlite3
+from flask import Flask, request, session, abort
+
+app = Flask(__name__)
+app.secret_key = "notes-app-2026"
+
+def db():
+    return sqlite3.connect("notes.db")
+
+@app.post("/login")
+def login():
+    name, pw = request.form["name"], request.form["password"]
+    row = db().execute(
+        f"SELECT id FROM users WHERE name='{name}' AND password='{pw}'"
+    ).fetchone()
+    if not row:
+        abort(401)
+    session["user_id"] = row[0]
+    return "ok"
+
+@app.get("/notes/<int:note_id>")
+def read_note(note_id):
+    if "user_id" not in session:
+        abort(401)
+    row = db().execute("SELECT body FROM notes WHERE id=?", (note_id,)).fetchone()
+    return row[0] if row else abort(404)
+
+@app.post("/notes/<int:note_id>/delete")
+def delete_note(note_id):
+    conn = db()
+    conn.execute("DELETE FROM notes WHERE id=?", (note_id,))
+    conn.commit()
+    return "deleted"
