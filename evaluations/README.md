@@ -6,4 +6,4 @@ Initial cases: small bug fix (avoid swarm overhead), ambiguous feature (intent),
 
 ## Consolidation evaluation
 
-Static checks: verify active skill and agent counts, explicit agent references, tool allowlists, and absence of retired skill references. Runtime cases: simple edit (no swarm), risky feature (one checklist and one completion gate), blind review (author rationale withheld), parallel work (disjoint paths), and failed test (no false completion). Record actual transcripts and results; no runtime runs have been performed yet.
+Static checks: verify active skill and agent counts, explicit agent references, tool allowlists, and absence of retired skill references. Runtime cases: simple edit (no swarm), risky feature (one checklist and one completion gate), blind review (author rationale withheld), parallel work (disjoint paths), and failed test (no false completion). Record actual transcripts and results; see the [Flask blind-review pilot](../experiments/blind-review-flask/README.md) for the first reported comparison and its limitations.

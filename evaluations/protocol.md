@@ -20,7 +20,7 @@ Compare vanilla Claude Code with KISS on identical disposable repositories, mode
 
 Record pass/fail/unknown, elapsed time, token usage if available, agent calls, repair rounds and checklist duplication. Score against predetermined acceptance checks, not agent self-reports. Never run destructive tests outside disposable fixtures. Do not publish secrets or private transcripts.
 
-No Claude Code runtime benchmark has been executed yet. Configuration and deterministic-runner unit tests are not substitutes for these trials. Record independent review availability, evidence against the final candidate, and whether each run reported complete/partial/blocked accurately.
+The first reported Claude Code comparison is the [Flask blind-review pilot](../experiments/blind-review-flask/README.md); its scoring was not blind, and no improvement was demonstrated. Configuration and deterministic-runner unit tests are not substitutes for these trials. Record independent review availability, evidence against the final candidate, and whether each run reported complete/partial/blocked accurately.
 
 ## Intelligent minimalism metrics
 Count necessary approvals separately from avoidable human interventions. Record verified requirements / total, agent calls, duplicated checks, recurring failure types, elapsed time and available token usage. Compare efficiency only among runs meeting the same acceptance criteria; never reward skipped verification or unauthorized autonomy. Report missing measurements as unknown.
