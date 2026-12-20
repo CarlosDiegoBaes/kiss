@@ -108,3 +108,10 @@ class TaskGateTests(unittest.TestCase):
     def test_receipt_inside_project_is_rejected(self):
         self.assertEqual(self.gate(receipt=self.root / "receipt.json").returncode, 2)
         self.assertFalse(self.marker.exists())
+
+    def test_missing_plan_cannot_leave_a_passing_receipt(self):
+        self.assertEqual(self.gate().returncode, 0)
+        self.plan.unlink()
+        result = self.gate()
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(json.loads(self.receipt.read_text())["status"], "unknown")

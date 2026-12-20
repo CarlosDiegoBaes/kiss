@@ -17,7 +17,7 @@ For delegated work, start `test-challenger` and `implementation-agent` as applic
 3. Create a check that fails on a known bad example.
 4. Confirm a valid example passes.
 5. Assess false positives and bypass risks.
-6. Document how to run and maintain the check.
+6. Record the original failure, exact check, bad and good cases, and cost or side effects. Keep a proposed agent behavior change experimental until a matched comparison supports it; remove a safeguard that creates needless overhead or false positives.
 
 ## Prevent the default mistake
 Do not mistake another Markdown reminder for enforcement; never enable broad blocking without testing.

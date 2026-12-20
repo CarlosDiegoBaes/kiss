@@ -66,6 +66,6 @@ Use this for a task that must pass a known set of checks. Keep the normal settin
 }
 ```
 
-Use the shell syntax appropriate to your platform and a timeout longer than the full check plan. The hook runs the existing runner only when Claude tries to mark that exact task complete. A failing or unknown result exits 2, which blocks task completion. A passing result exits 0. Unrelated tasks run no checks. Inspect the latest receipt and the hook outcome together; an early gate error can leave an older receipt untouched.
+Use the shell syntax appropriate to your platform and a timeout longer than the full check plan. The hook runs the existing runner only when Claude tries to mark that exact task complete. A failing or unknown result exits 2, which blocks task completion. A passing result exits 0. Unrelated tasks run no checks. Inspect the latest receipt and hook outcome together. Once the project and receipt paths are validated, the gate invalidates any previous receipt before running checks. Errors before that point can still leave an older receipt untouched.
 
 The [Claude Code hooks reference](https://code.claude.com/docs/en/hooks#taskcompleted) describes the event and exit code. This is not a global release gate or a permissions sandbox. It does not catch a session that never marks the selected task complete, or protect a gate or baseline from someone with write access. Only enable it with explicit approval of the plan and command. Disable it or report the task as blocked if repair cannot finish within the agreed budget.

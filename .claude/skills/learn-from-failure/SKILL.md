@@ -16,7 +16,7 @@ For delegated work, start `knowledge-keeper` as applicable; skip delegation when
 2. Identify root cause or label hypotheses.
 3. Propose a prevention rule or test.
 4. Check whether an existing rule already covers it.
-5. Draft a scoped improvement for review.
+5. Draft a scoped improvement for review. Record whether it is proposed, mechanically verified, or supported by a matched agent comparison; do not promote a speculative lesson to shared policy.
 
 ## Prevent the default mistake
 Do not silently rewrite shared policy or generalize one failure into a universal rule.

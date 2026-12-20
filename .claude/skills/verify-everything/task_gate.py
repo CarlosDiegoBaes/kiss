@@ -6,7 +6,6 @@ from pathlib import Path
 import sys
 
 
-
 def block(reason: str) -> int:
     print(f"KISS verification blocked: {reason}", file=sys.stderr)
     return 2
@@ -30,17 +29,20 @@ def run_gate(args: argparse.Namespace, event: dict) -> int:
         cwd = Path(cwd_value).resolve(strict=True)
         if not root.is_dir() or not cwd.is_relative_to(root):
             return block("The task is not in the approved project.")
-        plan = args.plan.resolve(strict=True)
-        baseline = args.baseline_receipt.resolve(strict=True)
+        plan = args.plan.resolve()
+        baseline = args.baseline_receipt.resolve()
         receipt_path = args.receipt.resolve()
         paths = (plan, baseline, receipt_path)
         if len(set(paths)) != len(paths) or any(p.is_relative_to(root) for p in paths):
             return block("Use distinct plan, baseline and receipt paths outside the project.")
-        if receipt_path.exists() and any(receipt_path.samefile(p) for p in (plan, baseline)):
+        if receipt_path.exists() and any(p.exists() and receipt_path.samefile(p) for p in (plan, baseline)):
             return block("Receipt aliases the plan or baseline.")
         if not receipt_path.parent.is_dir():
             return block("Receipt directory does not exist.")
 
+        receipt_path.write_text(json.dumps({"schema_version": 1, "status": "unknown",
+                                           "reason": "Verification has not finished."}),
+                                encoding="utf-8")
         import verify
 
         stdout = StringIO()
