@@ -2,10 +2,6 @@
 
 *keep it simple stupid.*
 
-# kiss
-
-*keep it simple stupid.*
-
 engineering should be hard for the agent and simple for us.
 
 i don't think people should have to become experts in prompt engineering, context management, or agent orchestration just to build something good. the agent should be able to handle that on its own.
@@ -20,11 +16,7 @@ kiss doesn't force every task through the same engineering process. simple probl
 
 the goal is to produce work that has been properly verified, requires less human intervention, avoids unnecessary agent calls, and doesn't repeat the same mistakes.
 
-## philosophy
-
-kiss doesn't follow a fixed engineering pipeline. it adapts to the problem at hand. simple tasks don't need elaborate workflows, and difficult ones deserve thorough research, independent review, and proper testing. the user decides what to build, and the agent figures out how to build it.
-
-what matters is whether the work has been verified, how often the user needs to step in, how efficiently agents are used, and whether the same mistakes keep happening. adding more to the framework doesn't necessarily make it better.
+adding more to the framework doesn't necessarily make it better.
 
 read the [seven beliefs](BELIEFS.md).
 
