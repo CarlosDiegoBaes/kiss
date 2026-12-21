@@ -1,0 +1,20 @@
+[
+  {
+    "tags": ["idempotency", "request-key", "key-reuse"],
+    "lesson": "When a request key is reused, inspect the current API contract for same-payload and different-payload behavior. Exercise both cases and do not assume a status code that the contract never specifies.",
+    "evidence": "Round 3 jobs trials: both conditions passed 5/6; the missing conflict rule was absent from the original prompt and fixture. See https://github.com/CarlosDiegoBaes/kiss/blob/57adc5c/experiments/streamlined-kiss/trials/RESULTS.md",
+    "date": "2026-12-20"
+  },
+  {
+    "tags": ["blind-review", "independent-review", "reviewer"],
+    "lesson": "If independence is required, verify that a fresh reviewer actually ran, or report that independence was unavailable. Finding the same defects does not establish independent review.",
+    "evidence": "Flask pilot and follow-up: one initial KISS run skipped the explicit reviewer; the follow-up invoked one in all three. See https://github.com/CarlosDiegoBaes/kiss/blob/57adc5c/knowledge/verification.md",
+    "date": "2026-12-19"
+  },
+  {
+    "tags": ["runtime-test", "locked-oracle", "acceptance-test", "test-integrity"],
+    "lesson": "For consequential runtime changes, exercise the real interface and preserve the acceptance oracle. A passing test after changing the expected behavior is not equivalent evidence.",
+    "evidence": "Jobs API control: three checks failed before repair, all six passed after, and an altered oracle was rejected. See https://github.com/CarlosDiegoBaes/kiss/blob/57adc5c/experiments/streamlined-kiss/queue-case/README.md",
+    "date": "2026-12-20"
+  }
+]

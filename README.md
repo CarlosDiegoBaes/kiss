@@ -41,6 +41,10 @@ Try `/kiss` followed by your task. For an existing project, review and copy the 
 
 This is an experimental, instruction-driven configuration with an optional deterministic command evidence runner, not a standalone runtime. Actual concurrency, isolation and tool access depend on your Claude Code environment. No performance improvements are claimed yet.
 
+## local lesson retrieval (experimental)
+
+For substantial work, KISS can look up relevant lessons rather than load the whole notebook. Verified corrections can be recorded privately for the current project; deliberately approved general lessons can follow the user across projects. The included public lessons are shipped with KISS. No API key, embedding model, external database or automatic upload is needed. [How it works and how to disable or delete notes](.claude/skills/learn-from-failure/MEMORY.md). This is instruction-driven retrieval, not fine-tuning or a guarantee of improved outcomes.
+
 ## anti-shortcut engineering
 
 KISS includes targeted workflows for root-cause fixes, runtime verification, test challenges, impact tracing and enforceable lessons. Inspired by [pstack](https://github.com/cursor/plugins/tree/main/pstack); these are independently written KISS instructions, not a bundled copy. See [code standards](CLAUDE.md#code-standards), [the completion gate](.claude/skills/verify-everything/SKILL.md) and the optional [verification runner](.claude/skills/verify-everything/RUNNER.md). The runner records executable evidence, not semantic correctness or automatic deployment. Runtime enforcement of Claude Code behavior is not guaranteed.

@@ -7,4 +7,4 @@ extend-select = ["I", "UP"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["scripts", "tests", ".claude/skills/verify-everything/verify.py"]
+files = ["scripts", "tests", ".claude/skills/verify-everything/verify.py", ".claude/skills/learn-from-failure/memory.py"]
