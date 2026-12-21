@@ -8,8 +8,8 @@ A small notebook of verified corrections can reduce repeated mistakes on related
 
 - Relevant notes are retrieved; unrelated and empty queries do not load unrelated notes.
 - The notebook persists between fresh processes, deduplicates identical notes and returns at most three matches.
-- Recorded notes remain outside the project; unrelated projects cannot see project-scoped notes. Explicit personal notes can cross projects; the agent must sanitize and obtain permission before recording them.
-- A corrupt local record does not poison other matches; disabling memory prevents reads and mutations. Notes are context, never authoritative requirements or executable commands.
+- Recorded notes remain outside the project; ordinary retrieval isolates project scopes by the working checkout, including global installations. Personal notes require an approval flag, source provenance, agent sanitization and actual user permission; the flag itself is not authentication.
+- A corrupt local or curated record does not poison other matches; disabling memory prevents reads and mutations. Notes are context, never authoritative requirements or executable commands.
 - No new skill, agent, runtime dependency, network service or vector database.
 
 ## Live comparison (planned)
@@ -28,3 +28,9 @@ Tested with Python 3.12 on Linux:
 - Fresh processes retrieved relevant curated and recorded notes, returned no matches for button padding, isolated project notes, retained explicitly personal notes across projects, skipped corrupt records, deduplicated notes, enforced the three-result limit and honored disabled mode.
 
 These checks establish notebook behavior, not Claude's compliance or improvements to real engineering tasks. A matched live comparison and the Windows CI run remain separate evidence.
+
+## Review follow-up
+
+The review of `843580d` identified retrieval, project isolation and personal-note provenance defects, plus malformed curated sources, Windows pipe encoding, deduplication and recovery edge cases. The follow-up matches contiguous tag phrases, scopes from the working directory, requires explicit personal approval and fingerprinted provenance, ranks curated notes ahead of personal notes on ties, and skips incompatible legacy personal entries without deleting them. Privacy remains a local-storage convention, not access control or authenticated consent.
+
+On Linux/Python 3.12 the 46 pre-existing tests and the final 31 notebook tests passed. The 75-test suite passed before the final two isolation regressions were added; the expanded notebook suite passed afterward. Selected regressions failed on an isolated copy of `843580d`, including its CP1252 diagnostic decoding failure. Ruff, strict mypy and configuration checks passed. Native Windows/macOS behavior on this revision and a matched live Claude comparison have not yet been established.

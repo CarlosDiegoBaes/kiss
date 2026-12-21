@@ -43,7 +43,7 @@ This is an experimental, instruction-driven configuration with an optional deter
 
 ## local lesson retrieval (experimental)
 
-For substantial work, KISS can look up relevant lessons rather than load the whole notebook. Verified corrections can be recorded privately for the current project; deliberately approved general lessons can follow the user across projects. The included public lessons are shipped with KISS. No API key, embedding model, external database or automatic upload is needed. [How it works and how to disable or delete notes](.claude/skills/learn-from-failure/MEMORY.md). This is instruction-driven retrieval, not fine-tuning or a guarantee of improved outcomes.
+For substantial work, KISS can look up relevant lessons rather than load the whole notebook. Verified corrections can be recorded in local, checkout-scoped storage; deliberately approved general lessons can follow the user across projects. The included public lessons are shipped with KISS. No API key, embedding model, external database or automatic upload is needed. [How it works and how to disable or delete notes](.claude/skills/learn-from-failure/MEMORY.md). This is instruction-driven retrieval, not fine-tuning or a guarantee of improved outcomes.
 
 ## anti-shortcut engineering
 
