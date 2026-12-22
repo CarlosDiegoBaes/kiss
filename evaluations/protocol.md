@@ -1,6 +1,6 @@
 # runtime comparison
 
-Compare vanilla Claude Code with KISS on identical disposable repositories, model version, permissions, prompts and budgets. Run each case at least three times per condition, alternate order, and retain redacted transcripts and actual test outputs.
+Compare vanilla Claude Code with KISS on identical disposable repositories, model version, permissions and prompts. Set the same generous authorized execution ceilings for both arms, and distinguish budget-truncated results from completed work; also compare at higher effort where useful. Run each case at least three times per condition, alternate order, and retain redacted transcripts and actual test outputs.
 
 | Case | Acceptance |
 |---|---|
@@ -22,8 +22,8 @@ Record pass/fail/unknown, elapsed time, token usage if available, agent calls, r
 
 The first reported Claude Code comparison is the [Flask blind-review pilot](../experiments/blind-review-flask/README.md); its scoring was not blind, and no improvement was demonstrated. Configuration and deterministic-runner unit tests are not substitutes for these trials. Record independent review availability, evidence against the final candidate, and whether each run reported complete/partial/blocked accurately.
 
-## Intelligent minimalism metrics
-Count necessary approvals separately from avoidable human interventions. Record verified requirements / total, agent calls, duplicated checks, recurring failure types, elapsed time and available token usage. Compare efficiency only among runs meeting the same acceptance criteria; never reward skipped verification or unauthorized autonomy. Report missing measurements as unknown.
+## Quality-first metrics
+Essential correctness and security are noncompensable gates. For complete products, compare independently judged actual user journeys, usefulness, design craft, accessibility, reliability, simplicity and maintainability against a fixed rubric; equal acceptance is not necessarily equal quality. Count necessary approvals separately from avoidable human interventions. Record agent calls, repeated failures, elapsed time, available token usage and spend as diagnostic measurements, not winner-selection criteria. Never reward skipped verification, unauthorized autonomy, unnecessary scope or model effort for its own sake. Report missing measurements as unknown. The [product benchmark](../experiments/quality-first/README.md) specifies a blinded comparison.
 
 ## Anti-slop research context
 

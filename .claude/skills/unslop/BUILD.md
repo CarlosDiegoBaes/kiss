@@ -10,4 +10,4 @@
    Apply the relevant [production engineering](../verify-everything/PRODUCTION.md) checks to the authorized slice; flag newly discovered essential constraints for approval rather than quietly changing the blueprint.
 6. Report delivered R IDs, affected C/D/T IDs, observed A-check results, paths, actual commands/exits, scope deviations (authorized versus blocked), remaining limitations, and whether the approved blueprint stayed unchanged. Distinguish implementation, verification, commit and deployment.
 
-Stop when essential criteria in the authorized slice are proved or a real blocker prevents completion. Do not declare the whole project complete when only a slice was authorized.
+Stop when essential criteria and material quality expectations in the authorized slice are fulfilled, or a real blocker prevents completion. A green test suite does not replace real product inspection where relevant. Do not declare the whole project complete when only a slice was authorized.

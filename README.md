@@ -14,9 +14,9 @@ ai should make things simpler for the people using it.
 
 kiss doesn't force every task through the same engineering process. simple problems should have simple solutions, while harder problems deserve more research, independent review, and thorough testing. the agent should know when each is necessary.
 
-the goal is to produce work that has been properly verified, requires less human intervention, avoids unnecessary agent calls, and doesn't repeat the same mistakes.
+the goal is a better product, not a cheaper conversation. kiss should deliver complete, thoughtful, reliable work with a simple experience for the human and a maintainable implementation. if more thinking, agents, prototypes or revisions produce better work, use them. passing the tests is the floor, not the ceiling.
 
-adding more to the framework doesn't necessarily make it better.
+time, tokens and agent calls are measurements, not the objective. real user constraints still apply. adding more process, features or complexity to the product without improving it doesn't make it better.
 
 read the [seven beliefs](BELIEFS.md).
 
@@ -45,6 +45,10 @@ claude
 ```
 
 Start with `/kiss` followed by an outcome, constraints, and a test or score if you have one. The user-selected model remains the lead. On a supported Claude Code version, KISS can select available subagent models and effort for genuinely useful independent assignments, use native workflows when justified and authorized, and fall back to single-agent work. No forced model switch, extra API key, always-on swarm or custom runtime. For a current Claude model/effort playbook and the evidence behind the changes, read the [frontier model research and evaluation plan](experiments/integrated-kiss/README.md). The recommendations are hypotheses pending matched live trials, not guaranteed gains.
+
+## quality-first experiment
+
+The [quality-first branch](https://github.com/CarlosDiegoBaes/kiss/tree/experiment/quality-first) corrects the objective: product quality takes precedence over model efficiency. It removes fixed internal agent and repair-round ceilings, strengthens real product inspection and evaluates complete products beyond functional checks. Existing experimental revisions remain available unchanged. See the [product benchmark](experiments/quality-first/README.md).
 
 ## what's inside
 

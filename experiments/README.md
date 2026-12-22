@@ -11,4 +11,6 @@ Document hypotheses, setup, observations and limitations. Keep experimental chan
 
 - [Unslop](unslop/README.md): seven explicit modes, an engineering blueprint and independent debate, with a matched evaluation planned.
 
+- [Quality-first product benchmark](quality-first/README.md): evaluate finished-product quality, not token or time optimization; separate experimental configuration.
+
 - [Adaptive runtime](adaptive-runtime/README.md): opt-in, budget-aware candidate feedback and independent scoring; live comparisons pending.
