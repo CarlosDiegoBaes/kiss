@@ -8,3 +8,5 @@ Document hypotheses, setup, observations and limitations. Keep experimental chan
 - [Self-improvement prototype](https://github.com/CarlosDiegoBaes/kiss/tree/b2ea1d137102fdd68c84f4bacd8074b47650c0b6/experiments/self-improvement): set aside until a real evaluation shows a reason to use it. The archived proposer uses `--bare`, which [does not use subscription login](https://code.claude.com/docs/en/headless#start-faster-with-bare-mode); Anthropic API use in that mode requires API authentication. No live improvement has been demonstrated.
 
 - [Adaptive lesson retrieval](adaptive-memory/README.md): local keyword retrieval, with a matched evaluation planned.
+
+- [Unslop](unslop/README.md): seven explicit modes, an engineering blueprint and independent debate, with a matched evaluation planned.

@@ -1,0 +1,9 @@
+# simplify — remove unjustified complexity
+
+1. Identify the target and the real cost of complexity: duplicated logic, unnecessary dependencies, abstractions with no useful variability, coordination overhead, dead code or fragile control flow. Inspect current responsibilities, callers, interfaces and applicable blueprint; establish the behavioral baseline before editing.
+2. Inventory what must not change: public behavior/contracts, security, authorization, accessibility, data integrity, recovery, compatibility and original acceptance tests. Prefer a smaller design with equivalent outcomes. Use `complexity-reducer` only when another perspective can expose significant unnecessary overhead; no generic cleanup swarm.
+3. Compare concrete candidates against behavior constraints and measured/observable tradeoffs. Prefer straightforward composition and removal of actual redundancy, not arbitrary line-count goals. If the simplification removes an approved component, changes an API/schema/trust boundary or weakens a requirement, present a material blueprint revision for review; don't implement that change without approval.
+4. Apply only the authorized smallest justified refactor via [reduce-complexity](../reduce-complexity/SKILL.md). Preserve original tests and run affected contract, normal, adverse and recovery checks against the baseline. Check actual component dependencies and blueprint fingerprint where applicable.
+5. Return before/after design, why the removed complexity was unnecessary, concrete measures where available (dependency/abstraction counts, changed responsibilities, latency only if measured), actual regression evidence and remaining tradeoffs. If no safe meaningful simplification exists, report that; do not change files for the sake of activity.
+
+Stop when no justified simplification remains in the requested scope.

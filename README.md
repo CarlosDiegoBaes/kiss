@@ -35,11 +35,43 @@ Try `/kiss` followed by your task. For an existing project, review and copy the 
 ## what's inside
 
 - 14 subagents organized around ways of thinking, not departments.
-- 9 skills for adaptive collaboration, verification and learning.
+- 10 skills for adaptive collaboration, verification and learning (including the optional Unslop entry point).
 - [beliefs](BELIEFS.md) and [orchestration](orchestration/README.md).
 - [evaluation plan](evaluations/README.md).
 
 This is an experimental, instruction-driven configuration with an optional deterministic command evidence runner, not a standalone runtime. Actual concurrency, isolation and tool access depend on your Claude Code environment. No performance improvements are claimed yet.
+
+## unslop (experimental)
+
+One optional command, seven explicit modes. Give KISS the rough idea instead of trying to engineer the perfect prompt. Try this experiment with `git clone -b experiment/unslop https://github.com/CarlosDiegoBaes/kiss.git` instead of the default branch.
+
+| Command | Outcome |
+| --- | --- |
+| `/unslop` | Select the smallest workflow for the task. |
+| `/unslop plan` | Create engineering scope, architecture, Mermaid drawings, decisions and acceptance checks. |
+| `/unslop think` | Independently propose competing ideas, debate them against evidence and adjudicate. |
+| `/unslop build` | Implement and verify an approved blueprint without silently changing it. |
+| `/unslop eval` | Independent read-only evaluation of the candidate against the original contract. |
+| `/unslop fix` | Reproduce a defect, repair its cause and prove the regression. |
+| `/unslop simplify` | Eliminate unnecessary complexity while preserving required behavior. |
+| `/unslop learn` | Record an evidenced reusable correction into scoped memory. |
+
+Example commands:
+
+```text
+/unslop rename the status label to queued
+/unslop plan create a local job status dashboard with retry and recovery
+/unslop think compare SQLite-backed jobs against an external queue for this project
+/unslop build implement R1-R3 from the approved blueprint
+/unslop eval inspect the current changes against R1-R5
+/unslop fix retrying a failed job can accidentally create a duplicate
+/unslop simplify remove duplicate job state handling without changing the API
+/unslop learn capture the verified duplicate-job regression lesson
+```
+
+Review the actual blueprint and diagrams in `.kiss/blueprint/`, then authorize the reviewed scope with `/unslop build`. A fresh plan is a draft, not permission to implement or deploy. Explicit `think` requests actual independent agents and a bounded debate, not invented multi-agent results.
+
+The original skills and agents remain unchanged; `/kiss` still handles ordinary work. Unslop loads one mode guide at a time, using the existing workflows. Its optional standard-library fingerprint helper detects changes to approved documents, not semantic correctness or authenticated user approval. See the [command router](.claude/skills/unslop/SKILL.md), [blueprint contract](.claude/skills/unslop/BLUEPRINT.md) and [evaluation plan and example](experiments/unslop/README.md). The command follows [Claude Code's skill argument and invocation model](https://code.claude.com/docs/en/skills).
 
 ## local lesson retrieval (experimental)
 
