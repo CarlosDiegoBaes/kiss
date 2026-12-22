@@ -54,6 +54,27 @@ class UnslopConfigurationTests(unittest.TestCase):
                 with self.subTest(guide=guide.name, target=target):
                     self.assertTrue((guide.parent / target).is_file())
 
+    def test_production_guidance_is_reused_by_existing_workflows(self) -> None:
+        guide = ROOT / ".claude/skills/verify-everything/PRODUCTION.md"
+        self.assertTrue(guide.is_file())
+        routes = (
+            ROOT / "orchestration/README.md",
+            guide.parent / "SKILL.md",
+            SKILL / "PLAN.md",
+            SKILL / "THINK.md",
+            SKILL / "BUILD.md",
+            SKILL / "EVAL.md",
+        )
+        for path in routes:
+            with self.subTest(path=path.relative_to(ROOT)):
+                targets = re.findall(
+                    r"\]\(([^)\s]+\.md)(?:#[^)]+)?\)",
+                    path.read_text(encoding="utf-8"),
+                )
+                self.assertIn(
+                    guide, {(path.parent / target).resolve() for target in targets}
+                )
+
     def test_example_is_unapproved_and_contains_eight_drawings(self) -> None:
         folder = EXAMPLE / ".kiss/blueprint"
         self.assertFalse((folder / "APPROVAL.md").exists())

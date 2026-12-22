@@ -25,6 +25,10 @@ Use identical model/settings, fresh sessions, same project baseline and locked o
 
 Score independently against functional correctness, completeness, requirements-to-diagram/check traceability, architecture fidelity, failure/security coverage, maintainability and applicable UX. Include token/time, agent calls and human interventions as secondary measures. Record how many checks are unknown, whether independent debate actually ran and whether only selected mode context was loaded. Score material scope changes against explicit user approval. Do not equate more documents with quality.
 
+## Production engineering contrast (planned)
+
+Compare the Unslop baseline with the shared [production engineering guide](../../.claude/skills/verify-everything/PRODUCTION.md) enabled, using the same model/settings, prompts, fixtures, permissions and independent locked acceptance oracle. Include a trivial label change (no readiness report, extra agents or new dependencies) and a consequential persistent multi-user jobs API (explicit workload/budget, access boundaries, duplicate requests, concurrent writes, restart/recovery and observable failures). Seed independently scored defects such as cross-user access, partial persistence, a competing-write race and a failure that is invisible in logs. Evaluate architecture fit, security, recovery, data integrity, concurrency, observability, maintainability, cost assumptions and external correctness against evidence; count unsupported claims as unknown, not pass. Compare defects caught, verified requirements, unnecessary infrastructure, tokens/time, agent calls and human interventions. Do not claim a production-readiness improvement until matched live trials are run.
+
 ## Mechanical coverage
 
 Repository checks validate configuration, mode guide availability and the read-only blueprint fingerprint helper, including missing/malformed inputs, proposal isolation, changed documents and cross-platform line endings. These tests do not run Claude Code or prove its adherence, agent independence, Mermaid rendering, consent authentication or improved software. Live trials remain necessary before promoting the experiment to main.

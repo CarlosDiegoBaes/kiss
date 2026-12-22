@@ -43,7 +43,7 @@ This is an experimental, instruction-driven configuration with an optional deter
 
 ## unslop (experimental)
 
-One optional command, seven explicit modes. Give KISS the rough idea instead of trying to engineer the perfect prompt. Try this experiment with `git clone -b experiment/unslop https://github.com/CarlosDiegoBaes/kiss.git` instead of the default branch.
+One optional command, seven explicit modes. Give KISS the rough idea instead of trying to engineer the perfect prompt. Try this experiment and the production engineering guidance with `git clone -b experiment/production-engineering https://github.com/CarlosDiegoBaes/kiss.git` instead of the default branch. This branch builds on `experiment/unslop`.
 
 | Command | Outcome |
 | --- | --- |
@@ -71,7 +71,13 @@ Example commands:
 
 Review the actual blueprint and diagrams in `.kiss/blueprint/`, then authorize the reviewed scope with `/unslop build`. A fresh plan is a draft, not permission to implement or deploy. Explicit `think` requests actual independent agents and a bounded debate, not invented multi-agent results.
 
-The original skills and agents remain unchanged; `/kiss` still handles ordinary work. Unslop loads one mode guide at a time, using the existing workflows. Its optional standard-library fingerprint helper detects changes to approved documents, not semantic correctness or authenticated user approval. See the [command router](.claude/skills/unslop/SKILL.md), [blueprint contract](.claude/skills/unslop/BLUEPRINT.md) and [evaluation plan and example](experiments/unslop/README.md). The command follows [Claude Code's skill argument and invocation model](https://code.claude.com/docs/en/skills).
+The existing skills and agents remain available; `/kiss` still handles ordinary work. Unslop loads one mode guide at a time, using the existing workflows. Its optional standard-library fingerprint helper detects changes to approved documents, not semantic correctness or authenticated user approval. See the [command router](.claude/skills/unslop/SKILL.md), [blueprint contract](.claude/skills/unslop/BLUEPRINT.md) and [evaluation plan and example](experiments/unslop/README.md). The command follows [Claude Code's skill argument and invocation model](https://code.claude.com/docs/en/skills).
+
+## production engineering (experimental)
+
+using Docker or Kubernetes doesn't make something production-ready. actual engineering means making the right trade-offs and proving the system behaves under its real constraints.
+
+KISS uses nine [engineering dimensions](.claude/skills/verify-everything/PRODUCTION.md): architecture, security, recovery, data integrity, concurrency, observability, maintainability, cost and verifiable correctness. Ordinary changes get focused checks; consequential work gets a risk-driven assessment and evidence, not nine additional skills or a mandatory technology stack. `/unslop plan` incorporates the relevant constraints before construction, `/unslop think` challenges material decisions, `/unslop build` verifies the implementation against its approved contract, and `/unslop eval` challenges what was actually delivered. Unverified readiness stays unknown. This is guidance for the agent, not automatic enforcement or evidence that a deployment is safe.
 
 ## local lesson retrieval (experimental)
 

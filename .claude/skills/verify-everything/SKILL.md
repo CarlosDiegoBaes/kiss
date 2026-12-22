@@ -9,6 +9,7 @@ Acceptance IDs, baseline, candidate diff, approved checks and [orchestration bud
 
 ## Procedure
 1. Review the task-owned diff against [code standards](../../../CLAUDE.md#code-standards) and original criteria at meaningful checkpoints. Use `evidence-checker` for consequential evidence gaps.
+   Apply the relevant [production engineering](PRODUCTION.md) checks; for consequential or explicit readiness assessment consider all nine dimensions and retain pass/fail/unknown/not-applicable evidence in the existing report.
 2. Run actual entry points, relevant type/lint checks, boundaries, adverse cases and persisted behavior. For runtime behavior use the smallest existing way to start a fresh isolated instance, check readiness, exercise the public interface, observe the actual result and clean up. Exercise persistence or recovery when relevant. Do not substitute direct internal calls for user-facing evidence. Distinguish mock, integration, manual and live evidence; inspect assertions and test counts. Use [the runner](RUNNER.md) for executable receipts, output patterns and locked acceptance tests where appropriate.
 3. Challenge weak critical assertions with test-the-test; never weaken tests, skip checks or substitute unconditional success.
 4. Obtain independent `quality-judge` review for consequential work. Reuse valid evidence; disclose unavailable review.
