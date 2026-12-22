@@ -10,3 +10,5 @@ Document hypotheses, setup, observations and limitations. Keep experimental chan
 - [Adaptive lesson retrieval](adaptive-memory/README.md): local keyword retrieval, with a matched evaluation planned.
 
 - [Unslop](unslop/README.md): seven explicit modes, an engineering blueprint and independent debate, with a matched evaluation planned.
+
+- [Adaptive runtime](adaptive-runtime/README.md): opt-in, budget-aware candidate feedback and independent scoring; live comparisons pending.
