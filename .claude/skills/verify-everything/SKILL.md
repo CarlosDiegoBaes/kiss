@@ -14,7 +14,7 @@ Acceptance IDs, baseline, candidate diff, approved checks and [orchestration bud
 3. Challenge weak critical assertions with test-the-test; never weaken tests, skip checks or substitute unconditional success.
 4. Obtain independent `quality-judge` review for consequential work. Reuse valid evidence; disclose unavailable review.
 5. For each blocking finding, reproduce it, trace the cause (use `root-cause-investigator` if useful), repair directly or with `implementation-agent`, and rerun original checks plus affected regressions/review. Try a distinct hypothesis on repetition. Preserve the original plan/locked tests; only correct a proven faulty oracle with traceable evidence. Apply the shared repair budget.
-6. Reverify the final integrated candidate after material changes. Do not confuse a successful process with proven behavior.
+6. Reverify affected behavior in the final integrated candidate after material changes. Reuse valid passing evidence from unchanged candidates and inputs; do not repeat costly checks or independent reviews without a specific evidence gap. Run the required full suite at the appropriate final checkpoint. Do not confuse a successful process with proven behavior.
 
 ## Prevent the default mistake
 A failure stays failed and an unknown stays unknown until evidence changes.

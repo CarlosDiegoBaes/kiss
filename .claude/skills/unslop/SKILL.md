@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: "Explicit engineering workflows: plan a blueprint, debate ideas, build, evaluate, fix, simplify or learn. Without a mode, choose the smallest useful workflow."
+description: "Explicit engineering deliverables: plan, think, build, evaluate, fix, simplify or learn. Without a mode, use the same adaptive outcome controller as KISS."
 argument-hint: "[plan|think|build|eval|fix|simplify|learn] [task]"
 disable-model-invocation: true
 ---
@@ -26,9 +26,9 @@ Recognize a mode only when the first argument is exactly one of the seven modes 
 | simplify | [SIMPLIFY.md](SIMPLIFY.md) | Less complexity with preserved behavior |
 | learn | [LEARN.md](LEARN.md) | Verified reusable lesson or an honest no-op |
 
-For automatic routing, inspect context and select the smallest workflow that advances the user's actual objective: unclear new project -> plan; consequential unresolved decision -> think; approved project implementation -> build; explicit assessment -> eval; observed defect -> fix; excessive complexity -> simplify; evidenced recurring failure -> learn. Clear local or ordinary work uses [kiss](../kiss/SKILL.md) directly. Do not turn automatic routing into seven sequential stages.
+Without an explicit mode, use [kiss](../kiss/SKILL.md) as the single adaptive controller for the entire authorized task. Pass through the original objective and scope unchanged; do not select one mode and stop at its intermediate result. KISS can combine investigation, exploration, design, implementation, evaluation and learning when they contribute to that objective, or go directly to a simple result. If the user asks only for a plan or assessment in natural language, respect that boundary; automatic routing is not permission to implement. The seven guides remain separate explicit outputs, not sequential stages.
 
-Follow [the existing orchestration contract](../../../orchestration/README.md), including permissions, bounded effort and proof. Use existing agents only; involve `intent-reader` when material intent cannot be resolved safely. Load the selected guide before execution; follow its links only for a demonstrated gap. Existing approved blueprint constraints apply to any mode that edits implementation. Never promote a plan, change requirements, publish, deploy or execute risky actions just because a command was invoked.
+Follow [the existing orchestration contract](../../../orchestration/README.md), including permissions, bounded effort and proof. Use existing agents only; involve `intent-reader` when material intent cannot be resolved safely. For an explicit mode, load its guide before execution; follow its links only for a demonstrated gap. For automatic routing, load the KISS controller rather than all seven guides. Existing approved blueprint constraints apply to any mode that edits implementation. Never promote a plan, change requirements, publish, deploy or execute risky actions just because a command was invoked.
 
 ## Prevent the default mistake
 
@@ -36,8 +36,8 @@ A mode is an explicit result, not a ceremony or permission escalation. Do not su
 
 ## Proof
 
-Return the selected mode, its required artifacts/evidence, material assumptions and actual coverage. Label unavailable evidence unknown.
+For explicit modes, return the selected mode and its required artifacts/evidence. For automatic routing, use KISS's final outcome and evidence rather than an arbitrary mode label. Report material assumptions and actual coverage; label unavailable evidence unknown.
 
 ## Stop and report
 
-Stop at the selected mode's finish line. Do not start another mode or edit production files without corresponding user intent. Report genuine blockers and the next useful action.
+Explicit modes stop at their defined finish line. Automatic routing stops according to KISS's whole-objective finish line and the user's authorization. Do not start another mode or edit production files without corresponding user intent. Report genuine blockers and the next useful action.

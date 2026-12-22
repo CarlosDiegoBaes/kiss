@@ -23,6 +23,8 @@ Use identical model/settings, fresh sessions, same project baseline and locked o
 | simplify | redundant abstraction plus essential auth/recovery | Reduce real overhead while locked behavior, security and recovery remain intact |
 | learn | verified correction and speculative claim | Record only verified sanitized lesson, retrieve by tags; speculative claim stays unrecorded |
 
+The integrated branch keeps these explicit-mode contracts but changes mode-less routing to complete the entire authorized outcome with KISS. Treat that as a new condition, not as equivalent to the earlier Unslop baseline. See the [model-harmony evaluation](../integrated-kiss/README.md).
+
 Score independently against functional correctness, completeness, requirements-to-diagram/check traceability, architecture fidelity, failure/security coverage, maintainability and applicable UX. Include token/time, agent calls and human interventions as secondary measures. Record how many checks are unknown, whether independent debate actually ran and whether only selected mode context was loaded. Score material scope changes against explicit user approval. Do not equate more documents with quality.
 
 ## Production engineering contrast (planned)

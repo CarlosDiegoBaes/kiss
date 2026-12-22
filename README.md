@@ -32,6 +32,20 @@ claude
 
 Try `/kiss` followed by your task. For an existing project, review and copy the desired .claude/ files, BELIEFS.md and orchestration/README.md, and merge CLAUDE.md rather than overwriting your configuration. Restart Claude Code if needed to discover new agents.
 
+## integrated kiss (experimental)
+
+one objective, one controller, one evolving record of evidence. give the agent the destination and a way to measure success; don't tell a frontier model how to think. research, planning, creative exploration, building, checking and learning are capabilities the same agent can combine when they help. they aren't seven stages you need to invoke yourself.
+
+Try the integrated experiment on `experiment/integrated-kiss`, based on `experiment/production-engineering`:
+
+```sh
+git clone -b experiment/integrated-kiss https://github.com/CarlosDiegoBaes/kiss.git
+cd kiss
+claude
+```
+
+Start with `/kiss` followed by an outcome, constraints, and a test or score if you have one. The user-selected model remains the lead. On a supported Claude Code version, KISS can select available subagent models and effort for genuinely useful independent assignments, use native workflows when justified and authorized, and fall back to single-agent work. No forced model switch, extra API key, always-on swarm or custom runtime. For a current Claude model/effort playbook and the evidence behind the changes, read the [frontier model research and evaluation plan](experiments/integrated-kiss/README.md). The recommendations are hypotheses pending matched live trials, not guaranteed gains.
+
 ## what's inside
 
 - 14 subagents organized around ways of thinking, not departments.
@@ -43,11 +57,11 @@ This is an experimental, instruction-driven configuration with an optional deter
 
 ## unslop (experimental)
 
-One optional command, seven explicit modes. Give KISS the rough idea instead of trying to engineer the perfect prompt. Try this experiment and the production engineering guidance with `git clone -b experiment/production-engineering https://github.com/CarlosDiegoBaes/kiss.git` instead of the default branch. This branch builds on `experiment/unslop`.
+One optional command, seven explicit modes. Mode-less `/unslop` now uses the same whole-objective controller as `/kiss`; choose an explicit mode only when you want that bounded deliverable. The original `experiment/unslop` branch preserves the earlier routing implementation.
 
 | Command | Outcome |
 | --- | --- |
-| `/unslop` | Select the smallest workflow for the task. |
+| `/unslop` | Use the same adaptive controller as `/kiss`; complete the authorized objective. |
 | `/unslop plan` | Create engineering scope, architecture, Mermaid drawings, decisions and acceptance checks. |
 | `/unslop think` | Independently propose competing ideas, debate them against evidence and adjudicate. |
 | `/unslop build` | Implement and verify an approved blueprint without silently changing it. |
@@ -71,7 +85,7 @@ Example commands:
 
 Review the actual blueprint and diagrams in `.kiss/blueprint/`, then authorize the reviewed scope with `/unslop build`. A fresh plan is a draft, not permission to implement or deploy. Explicit `think` requests actual independent agents and a bounded debate, not invented multi-agent results.
 
-The existing skills and agents remain available; `/kiss` still handles ordinary work. Unslop loads one mode guide at a time, using the existing workflows. Its optional standard-library fingerprint helper detects changes to approved documents, not semantic correctness or authenticated user approval. See the [command router](.claude/skills/unslop/SKILL.md), [blueprint contract](.claude/skills/unslop/BLUEPRINT.md) and [evaluation plan and example](experiments/unslop/README.md). The command follows [Claude Code's skill argument and invocation model](https://code.claude.com/docs/en/skills).
+The existing skills and agents remain available. Explicit Unslop modes load one mode guide; the adaptive controller loads only the capabilities it needs. Its optional standard-library fingerprint helper detects changes to approved documents, not semantic correctness, retention of their original text or authenticated user approval. See the [command router](.claude/skills/unslop/SKILL.md), [blueprint contract](.claude/skills/unslop/BLUEPRINT.md) and [evaluation plan and example](experiments/unslop/README.md). The command follows [Claude Code's skill argument and invocation model](https://code.claude.com/docs/en/skills).
 
 ## production engineering (experimental)
 

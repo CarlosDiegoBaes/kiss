@@ -54,6 +54,34 @@ class UnslopConfigurationTests(unittest.TestCase):
                 with self.subTest(guide=guide.name, target=target):
                     self.assertTrue((guide.parent / target).is_file())
 
+    def test_default_entrypoints_share_one_controller(self) -> None:
+        controller = ROOT / ".claude/skills/kiss/SKILL.md"
+        for path in (ROOT / "CLAUDE.md", SKILL / "SKILL.md"):
+            with self.subTest(path=path.relative_to(ROOT)):
+                targets = re.findall(
+                    r"\]\(([^)\s]+\.md)(?:#[^)]+)?\)",
+                    path.read_text(encoding="utf-8"),
+                )
+                self.assertIn(
+                    controller, {(path.parent / target).resolve() for target in targets}
+                )
+
+    def test_controller_connects_existing_capabilities(self) -> None:
+        controller = ROOT / ".claude/skills/kiss/SKILL.md"
+        text = controller.read_text(encoding="utf-8")
+        targets = re.findall(r"\]\(([^)\s]+\.md)(?:#[^)]+)?\)", text)
+        local_targets = {(controller.parent / target).resolve() for target in targets}
+        for path in local_targets:
+            self.assertTrue(path.is_file(), str(path))
+        capabilities = {
+            path / "SKILL.md"
+            for path in (ROOT / ".claude/skills").iterdir()
+            if path.is_dir() and path.name not in {"kiss", "unslop"}
+        }
+        self.assertTrue(capabilities <= local_targets)
+        self.assertIn(ROOT / "orchestration/README.md", local_targets)
+        self.assertIn(SKILL / "BLUEPRINT.md", local_targets)
+
     def test_production_guidance_is_reused_by_existing_workflows(self) -> None:
         guide = ROOT / ".claude/skills/verify-everything/PRODUCTION.md"
         self.assertTrue(guide.is_file())
