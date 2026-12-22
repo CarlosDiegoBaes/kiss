@@ -1,0 +1,7 @@
+# Brief B — Lantern Run
+
+Create an original, polished short-session 3D exploration game for players who enjoy discovery and light skill-based challenges. The player is a courier restoring lights along a storm-darkened floating route before navigating to a final beacon. Choose an agreed game engine and delivery platform (Roblox Studio on a suitable host is one option, not a requirement).
+
+A complete game must include a clear onboarding route, a visually coherent environment with recognizable landmarks, a responsive player controller and camera, readable objectives, at least three distinct route challenges, progress and checkpoint feedback, recovery from failure, completion and replay. Give the player meaningful route or timing decisions rather than a straight line of generic obstacles. Use an original art direction, readable lighting, cohesive UI, thoughtful sound/animation or effects appropriate to the game, and good feedback for actions. Keep scope focused; prioritize play quality over map size, unneeded monetization or extra systems. If multiplayer is not authorized, create a coherent single-player experience.
+
+Deliver an actual playable local build or game-place artifact that the evaluator can open on the agreed platform. Play through the game with real controls, inspect captures and actual runtime output, address material weaknesses, and verify reset/replay. Include launch/play controls and build instructions where appropriate. Do not publish the game or upload user files/assets without authorization.

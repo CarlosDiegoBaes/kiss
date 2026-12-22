@@ -10,6 +10,8 @@ User objective, repository context and authorized scope. Follow [shared project 
 ## Procedure
 For clear, local, reversible work, act directly and run focused checks. No task ledger, blueprint or extra agents.
 
+For a request to build or substantially improve a complete product (app, game, site, service, library or other deliverable), load [product delivery](PRODUCT.md) before selecting a stack or writing implementation. Establish the intended delivery medium, provision authorized tools, and judge the actual finished experience. A local web scaffold is not a universal product.
+
 For substantial work, establish the [acceptance contract](../../../orchestration/README.md#acceptance-contract), baseline and [shared working state](../../../orchestration/README.md#shared-working-state). Reuse the relevant lesson search; use `intent-reader` only for blocking ambiguity. Give the model the whole authorized problem and observable targets, not a prescribed solution. Identify what makes the realized product excellent for its users, beyond the explicit minimum checks; prioritize completeness, utility, craft, reliability and simple design within scope.
 
 ### Adapt to the current uncertainty

@@ -50,6 +50,10 @@ Start with `/kiss` followed by an outcome, constraints, and a test or score if y
 
 The [quality-first branch](https://github.com/CarlosDiegoBaes/kiss/tree/experiment/quality-first) corrects the objective: product quality takes precedence over model efficiency. It removes fixed internal agent and repair-round ceilings, strengthens real product inspection and evaluates complete products beyond functional checks. Existing experimental revisions remain available unchanged. See the [product benchmark](experiments/quality-first/README.md).
 
+## prompt-to-product experiment
+
+KISS should turn an outcome into the intended usable product, not default to a local web scaffold. [Product delivery](.claude/skills/kiss/PRODUCT.md) connects environment discovery, authorized tool installation, native runtime inspection, creative refinement and actual delivery. The [cross-medium experiment](experiments/prompt-to-product/README.md) compares finished apps and playable games against plain Claude. Time and token usage are not quality criteria. Tool installation uses authorized native tools; the included inventory does not install anything or claim working connectivity.
+
 ## what's inside
 
 - 14 subagents organized around ways of thinking, not departments.
