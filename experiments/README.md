@@ -16,3 +16,5 @@ Document hypotheses, setup, observations and limitations. Keep experimental chan
 - [Adaptive runtime](adaptive-runtime/README.md): opt-in, budget-aware candidate feedback and independent scoring; live comparisons pending.
 
 - [Prompt-to-product](prompt-to-product/README.md): compare actual complete, playable/installable products; require real tool setup and product experience, not code generation or token savings.
+
+- [Design search](design-search/README.md): one short user prompt, competing real visual directions, grounded independent design evaluation and refinement; finished-product quality is the only win.
