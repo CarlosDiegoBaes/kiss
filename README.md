@@ -69,6 +69,8 @@ Example commands:
 /unslop learn capture the verified duplicate-job regression lesson
 ```
 
+For planning, see the [Project Setter diagram references](.claude/skills/unslop/references/diagrams/README.md), adapted from Professor Ahn Nuzen's CSIS-252 project design materials. Use only the templates relevant to the task; KISS still produces its own project-specific Mermaid blueprint.
+
 Review the actual blueprint and diagrams in `.kiss/blueprint/`, then authorize the reviewed scope with `/unslop build`. A fresh plan is a draft, not permission to implement or deploy. Explicit `think` requests actual independent agents and a bounded debate, not invented multi-agent results.
 
 The original skills and agents remain unchanged; `/kiss` still handles ordinary work. Unslop loads one mode guide at a time, using the existing workflows. Its optional standard-library fingerprint helper detects changes to approved documents, not semantic correctness or authenticated user approval. See the [command router](.claude/skills/unslop/SKILL.md), [blueprint contract](.claude/skills/unslop/BLUEPRINT.md) and [evaluation plan and example](experiments/unslop/README.md). The command follows [Claude Code's skill argument and invocation model](https://code.claude.com/docs/en/skills).
@@ -85,7 +87,7 @@ KISS includes targeted workflows for root-cause fixes, runtime verification, tes
 
 Question the assumptions. Include reproducible examples and evidence with changes. Never commit credentials or private project context.
 
-MIT licensed.
+KISS code and original documentation are MIT licensed. The diagram reference images have a [separate attribution and rights note](.claude/skills/unslop/references/diagrams/README.md#attribution-and-scope).
 
 ## check it
 
